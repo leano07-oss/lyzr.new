@@ -628,9 +628,9 @@ html.lzr-dm-lock,html.lzr-dm-lock body{overflow:hidden!important}
     if (u.hash === '#book-demo') { return { a: a, u: u }; }
     var host = u.hostname.replace(/^www\./, '');
     if (host !== 'lyzr.ai' && host !== location.hostname.replace(/^www\./, '')) { return null; }
-    if (u.pathname.replace(/\/$/, '') !== '/book-demo') { return null; }
+    if (!/\/book-demo$/.test(u.pathname.replace(/\/$/, ''))) { return null; }
     /* never hijack links on the Book a demo page itself: its own form is already there */
-    if (location.pathname.replace(/\/$/, '') === '/book-demo') { return null; }
+    if (/\/book-demo$/.test(location.pathname.replace(/\/$/, ''))) { return null; }
     return { a: a, u: u };
   }
 
@@ -648,8 +648,25 @@ html.lzr-dm-lock,html.lzr-dm-lock body{overflow:hidden!important}
 
   window.__lzrBookDemo = function () { openPopup(null, null); };
 
-  /* open straight away for a #book-demo link, or when the file is opened on its own to preview */
-  if (location.hash === '#book-demo' || location.protocol === 'file:') { openPopup(null, null); }
+  /* PREVIEW MODE: anywhere that is not lyzr.ai (GitHub Pages, localhost, a file on disk) the popup
+     opens on load and a small "Book a demo" button is added to reopen it after closing.
+     On lyzr.ai none of this runs: the popup opens only from Book a demo links. */
+  var isLive = /(^|\.)lyzr\.ai$/.test(location.hostname);
+  function startPreview() {
+    if (!document.querySelector('[data-lzr-demo], a[href*="book-demo"]')) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-lzr-demo', '');
+      b.textContent = 'Book a demo';
+      b.style.cssText = 'position:fixed;left:24px;bottom:24px;z-index:2147482000;height:44px;padding:0 18px;border:0;border-radius:4px;background:#1F2022;color:#fff;font:16px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;cursor:pointer';
+      document.body.appendChild(b);
+    }
+    openPopup(null, null);
+  }
+  if (location.hash === '#book-demo') { openPopup(null, null); }
+  else if (!isLive) {
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', startPreview); } else { startPreview(); }
+  }
 })();
 </script>
 <!-- lzr-demo-popup end -->
