@@ -833,6 +833,24 @@ html:not(.js) .dd:hover .dd__panel,html:not(.js) .dd:focus-within .dd__panel{dis
 .who-q__tx span{font-size:15px;line-height:20px;color:rgba(255,255,255,.72)}
 .who-q{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;margin-top:36px}
 .who-q__tx{justify-items:center;text-align:center}
+.quote__box--pic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;padding:0!important;text-align:left;overflow:hidden;align-items:stretch}
+.quote__pic{min-height:100%;background:#0d2a1e}
+.quote__pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:4/5}
+.quote__tx{display:flex;flex-direction:column;justify-content:center;padding:80px 72px}
+.quote__box--pic blockquote{margin:0;max-width:none;text-align:left}
+.quote__box--pic .who-q{align-items:flex-start;text-align:left;margin-top:40px}
+.quote__box--pic .who-q__tx{justify-items:start;text-align:left}
+@media (max-width:1023px){.quote__box--pic{grid-template-columns:1fr}
+.quote__pic img{aspect-ratio:16/11;object-position:50% 25%}
+.quote__tx{padding:48px 32px}}
+@media (max-width:640px){.quote__tx{padding:36px 24px}
+.quote__pic img{aspect-ratio:1/1}}
+.quote__box--pic{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,10fr);gap:0;padding:0!important;text-align:left;overflow:hidden;align-items:stretch}
+.quote__tx{display:flex;flex-direction:column;justify-content:center;padding:80px 72px 80px 152px}
+@media (max-width:1023px){.quote__box--pic{grid-template-columns:1fr}}
+@media (max-width:1279px){.quote__tx{padding:64px 48px 64px 72px}}
+@media (max-width:1023px){.quote__tx{padding:48px 32px}}
+@media (max-width:640px){.quote__tx{padding:36px 24px}}
 @keyframes hp-marquee{to{-webkit-transform:translateX(-50%);transform:translateX(-50%)}}
 /* ===== inner pages, UX pass ===== */
 /* home blocks reused on inner pages */
@@ -1402,6 +1420,32 @@ body:has(#r-lib),body:has(#r-lib) .dk{background:var(--canvas)}
 .dk .fz-gloss .fz-chips{margin-top:48px}
 @media (max-width:1023px){.dk .fz-banner,.dk .fz-gloss .fz-chips{margin-top:40px}}
 @media (max-width:640px){.dk .fz-banner,.dk .fz-gloss .fz-chips{margin-top:32px}}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.foot__lyzr{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;line-height:24px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;transition:color .15s}
+.foot__lyzr:hover{color:var(--orange,#FF3300)}
+.foot__lyzr .ms{font-size:18px;width:18px;overflow:hidden;color:var(--orange,#FF3300);transition:transform .2s}
+.foot__lyzr:hover .ms{transform:translate(2px,-2px)}
+
+/* assurance cards: the lyzr.ai security badges, drawn in ink, at the right end of the title row */
+.dk .fz-rep__hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.dk .fz-badge{flex:none;width:56px;height:56px;color:var(--ink);margin:-4px -2px 0 0}
+.dk .fz-badge svg{display:block;width:100%;height:100%}
+@media (max-width:640px){.dk .fz-badge{width:48px;height:48px}}
+
+/* email fields on phones: stacked, full width, 52px tall each */
+@media (max-width:640px){
+  .dk .fz-mail,.dk .fz-form{flex-direction:column;align-items:stretch;gap:8px}
+  .dk .fz-mail input,.dk .fz-form input{flex:none!important;height:52px!important;min-height:52px;padding:0 16px;font-size:16px;line-height:52px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+  .dk .fz-mail .fz-btn,.dk .fz-form .fz-btn{flex:none!important;height:52px!important;width:100%;font-size:16px}
+  .dk .fz-mail{padding:8px}
+}
+
+/* assurance: badge sits in the corner, description right under the title */
+.dk .fz-rep{position:relative}
+.dk .fz-rep__hd{display:block;padding-right:72px}
+.dk .fz-rep .fz-badge{position:absolute;top:18px;right:18px;margin:0}
+.dk .fz-rep p{margin-top:8px;padding-right:64px}
+@media (max-width:640px){.dk .fz-rep__hd{padding-right:60px}}
 
 </style>
 </head>
@@ -1462,10 +1506,7 @@ body:has(#r-lib),body:has(#r-lib) .dk{background:var(--canvas)}
       <p class="fz-msg" aria-live="polite"></p><p class="fz-sm">Or see Madison on your own program: <a href="madison-home.html#get-started">Book a demo<span class="ms fz-arr" aria-hidden="true">arrow_outward</span></a></p></div></div></section>
 </div>
 </main>
-<footer class="foot"> <div class="wrap"> <div class="foot__top"> <div class="foot__brand"> <a class="lockup" href="madison-home.html" aria-label="Madison by Lyzr, home"> <span class="lockup__md">Madison</span> <span class="lockup__by" aria-hidden="true">by</span> <svg class="lockup__lyzr" viewBox="2.449 0 198.551 34" aria-hidden="true" focusable="false"> <path fill="var(--mk,#FE4B1E)" d="M55 21L47.6267 34H2.89478L55 21Z"></path> <path fill="var(--mk,#FE4B1E)" d="M43.9352 9.21432L40.3648 20.8969L2.44928 31.9337L43.9352 9.21432Z"></path> <path fill="var(--mk,#FE4B1E)" d="M34.1098 10.6493L34.0641 5.80164e-05C33.0913 5.51002 29.7951 9.74939 20.8644 18.5746L34.1098 10.6493Z"></path> <path fill="var(--wm,#1F2022)" d="M67 34.0002V30.9005L71.5415 30.1256V3.97175L67 3.19682V0.097109H81.8808V3.19682L77.146 3.97175V30.1256C79.0303 30.4646 81.301 30.7068 83.7651 30.7068C89.0313 30.7068 94.0077 29.3507 97.0515 25.476H100.627L95.2155 34.0002H67Z"></path> <path fill="var(--wm,#1F2022)" d="M104.675 34.0002V30.9005L109.313 30.1256V24.1199L98.2975 3.97175L94.6256 3.19682V0.097109H108.83V3.19682L104.385 3.97175L112.792 19.7609H112.985L121.585 3.97175L117.14 3.19682V0.097109H129.605V3.24526L125.643 3.97175L114.918 23.5387V30.1256L119.556 30.9005V34.0002H104.675Z"></path> <path fill="var(--wm,#1F2022)" d="M129.995 34.0002V31.0943L153.959 3.77802C151.688 3.43899 149.321 3.29369 146.615 3.29369C140.769 3.29369 136.807 4.74668 134.537 8.81506H130.768L135.889 0.097109H162.655V2.61563L138.305 30.3193C140.817 30.6584 143.523 30.8037 146.615 30.8037C153.041 30.8037 157.341 29.3507 160.046 25.2823H163.815L158.694 34.0002H129.995Z"></path> <path fill="var(--wm,#1F2022)" d="M166.214 34.0002V30.9005L170.949 30.1256V3.97175L166.214 3.19682V0.097109H176.36C178.437 0.097109 181.674 0.000244141 183.22 0.000244141C192.158 0.000244141 197.521 3.39056 197.521 9.15409C197.521 15.1114 191.869 17.7267 186.312 18.1142C188.003 19.5188 189.791 21.0686 192.497 24.3136L197.521 30.3193L201 30.7068V34.0002H192.883C191.144 31.8692 183.993 22.4732 180.321 18.4048H176.553V30.1256L181.384 30.9005V34.0002H166.214ZM176.553 15.2082H181.868C187.182 15.2082 190.854 13.8521 190.854 9.39626C190.854 5.08571 187.472 3.29369 182.496 3.29369C180.515 3.29369 178.437 3.58429 176.553 3.97175V15.2082Z"></path> </svg> </a> <p class="foot__line">Agentic risk and compliance for banks and credit unions.</p> <p class="foot__runs">Runs in your cloud or on Lyzr Optimus</p> </div> <nav class="foot__cols" aria-label="Footer">  <div> <p class="foot__h" id="foot-h-0">Product</p> <ul aria-labelledby="foot-h-0"> <li><a href="product.html#agents">All agents</a></li><li><a href="product.html#how-it-fits">How it works</a></li><li><a href="product.html#agents">Regulatory change</a></li><li><a href="product.html#agents">Control design</a></li><li><a href="product.html#agents">Controls testing</a></li> </ul> </div><div> <p class="foot__h" id="foot-h-1">Solutions</p> <ul aria-labelledby="foot-h-1"> <li><a href="/solutions/banks">Community and regional banks</a></li><li><a href="/solutions/credit-unions">Credit unions</a></li><li><a href="/solutions/de-novo">De novo banks</a></li><li><a href="/solutions/by-role">By role</a></li> </ul> </div><div> <p class="foot__h" id="foot-h-2">Resources</p> <ul aria-labelledby="foot-h-2"> <li><a href="resources.html">Resources</a></li><li><a href="resources.html#free-tools">Free obligation check</a></li> </ul> </div><div> <p class="foot__h" id="foot-h-3">Company</p> <ul aria-labelledby="foot-h-3"> <li><a href="/company">Company</a></li><li><a href="trust.html">Trust</a></li><li><a href="#get-started">Book a demo</a></li> </ul> </div> </nav> </div> <div class="foot__base"> <p>Madison by Lyzr, Inc. · 525 Washington Blvd, Suite 2410, Jersey City, NJ 07310 · <span class="foot__mail">contact@lyzr.ai</span></p> <p> <span data-unset="privacy">Privacy</span> ·
-<span data-unset="terms">Terms</span> ·
-        © 2026 Lyzr AI.
-</p> </div> </div> </footer>
+<footer class="foot"> <div class="wrap"> <div class="foot__top"> <div class="foot__brand"> <a class="lockup" href="madison-home.html" aria-label="Madison by Lyzr, home"> <span class="lockup__md">Madison</span> <span class="lockup__by" aria-hidden="true">by</span> <svg class="lockup__lyzr" viewBox="2.449 0 198.551 34" aria-hidden="true" focusable="false"> <path fill="var(--mk,#FE4B1E)" d="M55 21L47.6267 34H2.89478L55 21Z"></path> <path fill="var(--mk,#FE4B1E)" d="M43.9352 9.21432L40.3648 20.8969L2.44928 31.9337L43.9352 9.21432Z"></path> <path fill="var(--mk,#FE4B1E)" d="M34.1098 10.6493L34.0641 5.80164e-05C33.0913 5.51002 29.7951 9.74939 20.8644 18.5746L34.1098 10.6493Z"></path> <path fill="var(--wm,#1F2022)" d="M67 34.0002V30.9005L71.5415 30.1256V3.97175L67 3.19682V0.097109H81.8808V3.19682L77.146 3.97175V30.1256C79.0303 30.4646 81.301 30.7068 83.7651 30.7068C89.0313 30.7068 94.0077 29.3507 97.0515 25.476H100.627L95.2155 34.0002H67Z"></path> <path fill="var(--wm,#1F2022)" d="M104.675 34.0002V30.9005L109.313 30.1256V24.1199L98.2975 3.97175L94.6256 3.19682V0.097109H108.83V3.19682L104.385 3.97175L112.792 19.7609H112.985L121.585 3.97175L117.14 3.19682V0.097109H129.605V3.24526L125.643 3.97175L114.918 23.5387V30.1256L119.556 30.9005V34.0002H104.675Z"></path> <path fill="var(--wm,#1F2022)" d="M129.995 34.0002V31.0943L153.959 3.77802C151.688 3.43899 149.321 3.29369 146.615 3.29369C140.769 3.29369 136.807 4.74668 134.537 8.81506H130.768L135.889 0.097109H162.655V2.61563L138.305 30.3193C140.817 30.6584 143.523 30.8037 146.615 30.8037C153.041 30.8037 157.341 29.3507 160.046 25.2823H163.815L158.694 34.0002H129.995Z"></path> <path fill="var(--wm,#1F2022)" d="M166.214 34.0002V30.9005L170.949 30.1256V3.97175L166.214 3.19682V0.097109H176.36C178.437 0.097109 181.674 0.000244141 183.22 0.000244141C192.158 0.000244141 197.521 3.39056 197.521 9.15409C197.521 15.1114 191.869 17.7267 186.312 18.1142C188.003 19.5188 189.791 21.0686 192.497 24.3136L197.521 30.3193L201 30.7068V34.0002H192.883C191.144 31.8692 183.993 22.4732 180.321 18.4048H176.553V30.1256L181.384 30.9005V34.0002H166.214ZM176.553 15.2082H181.868C187.182 15.2082 190.854 13.8521 190.854 9.39626C190.854 5.08571 187.472 3.29369 182.496 3.29369C180.515 3.29369 178.437 3.58429 176.553 3.97175V15.2082Z"></path> </svg> </a> <p class="foot__line">Agentic risk and compliance.<br>For banks and credit unions.</p> </div> <nav class="foot__cols" aria-label="Footer"><div> <p class="foot__h" id="foot-h-0">Product</p> <ul aria-labelledby="foot-h-0"> <li><a href="product.html">Overview</a></li><li><a href="product.html#p-brain">GRC brain</a></li><li><a href="product.html#p-agents">Agents</a></li><li><a href="product.html#p-ws">Workspace</a></li> </ul> </div><div> <p class="foot__h" id="foot-h-1">Trust</p> <ul aria-labelledby="foot-h-1"> <li><a href="trust.html">Trust overview</a></li><li><a href="https://security.lyzr.ai" target="_blank" rel="noopener">Trust Center<span class="ms foot__ext" aria-hidden="true">arrow_outward</span></a></li><li><a href="https://security.lyzr.ai" target="_blank" rel="noopener">Data Protection Addendum</a></li> </ul> </div><div> <p class="foot__h" id="foot-h-2">Resources</p> <ul aria-labelledby="foot-h-2"> <li><a href="resources.html">All resources</a></li><li><a href="resources.html#r-feat">AI risk playbook</a></li><li><a href="trust.html#t-faq">FAQ</a></li> </ul> </div><div> <p class="foot__h" id="foot-h-3">Legal</p> <ul aria-labelledby="foot-h-3"> <li><span data-unset>Privacy Policy</span></li><li><span data-unset>Terms of Use</span></li><li><span data-unset>Disclaimer</span></li> </ul> </div></nav> </div> <div class="foot__base"> <p>© 2026 Madison. All rights reserved.</p> <a class="foot__lyzr" href="https://www.lyzr.ai/" target="_blank" rel="noopener">Go to Lyzr<span class="ms" aria-hidden="true">arrow_outward</span></a> </div> </div> </footer>
 <script>
 /* Site-wide nav behaviour, from the source project (src/scripts/site.ts): menu button, dropdowns */
 (() => {
@@ -1660,5 +1701,15 @@ body:has(#r-lib),body:has(#r-lib) .dk{background:var(--canvas)}
   }
 })();
 </script>
+<script>
+/* safety net: whatever happens to the other scripts, every section becomes visible as it enters the screen */
+(() => { try {
+  const sel = '[data-fz]:not(.in),[data-reveal]:not(.in),.frame:not(.in)';
+  const tick = () => document.querySelectorAll(sel).forEach(e => { const r = e.getBoundingClientRect(); if (r.top < innerHeight * 0.95 && r.bottom > -50) e.classList.add('in'); });
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); setInterval(tick, 500); tick();
+  setTimeout(() => document.querySelectorAll(sel).forEach(e => { if (e.getBoundingClientRect().bottom < 0) e.classList.add('in'); }), 1500);
+} catch (e) { document.documentElement.classList.remove('js'); } })();
+</script>
+
 </body>
 </html>
