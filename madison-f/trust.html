@@ -1623,6 +1623,32 @@ body:has(#r-lib),body:has(#r-lib) .dk{background:var(--canvas)}
 .dk .fz-rep p{margin-top:8px;padding-right:64px}
 @media (max-width:640px){.dk .fz-rep__hd{padding-right:60px}}
 
+/* resources: links, photos, case studies */
+.dk a.fz-art,.dk a.fz-web,.dk a.fz-case{text-decoration:none;color:inherit}
+.dk a.fz-art:hover h3,.dk a.fz-web:hover h3,.dk a.fz-case:hover h3{color:#FF3300}
+.dk .fz-art h3,.dk .fz-web h3,.dk .fz-case h3{transition:color .2s}
+.dk .fz-cov.ph{background:#E9E7E3;overflow:hidden}
+.dk .fz-cov.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.dk .fz-cov.ph .fz-type{z-index:1}
+.dk a.fz-art:hover .fz-cov.ph img{transform:scale(1.03)}
+.dk .fz-thumb.ph{background:#1F2022!important}
+.dk .fz-thumb.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.dk .fz-thumb.ph .fz-play,.dk .fz-thumb.ph .tag{position:relative;z-index:1}
+.dk .fz-thumb.ph .tag{position:absolute;background:#fff;color:var(--ink);padding:2px 6px;border-radius:4px}
+.dk a.fz-web:hover .fz-thumb img{transform:scale(1.03)}
+.dk .fz-carhd .fz-viewall{flex:none}
+.dk .fz-intro{margin:-24px 0 48px!important;max-width:640px}
+.dk .fz-cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dk .fz-case{display:flex;flex-direction:column;min-height:280px;padding:24px;background:#fff;border:1px solid var(--rule);border-radius:4px;min-width:0;transition:border-color .2s}
+.dk .fz-case:hover{border-color:var(--ink)}
+.dk .fz-case__tag{font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:#FF3300}
+.dk .fz-case h3{margin:32px 0 0;font-size:24px;line-height:30px;letter-spacing:-.01em;font-weight:400}
+.dk .fz-case p{margin:12px 0 0;font-size:15px;line-height:22px;color:var(--muted)}
+.dk .fz-case__who{margin-top:auto;padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint)}
+@media (max-width:1023px){.dk .fz-cases{grid-template-columns:repeat(2,minmax(0,1fr))}.dk .fz-intro{margin:-16px 0 40px!important}}
+@media (max-width:640px){.dk .fz-cases{grid-template-columns:1fr}.dk .fz-case{min-height:0}.dk .fz-carhd{flex-wrap:wrap}.dk .fz-carhd .fz-viewall{display:none}.dk .fz-intro{margin:-8px 0 32px!important}}
+@media (min-width:2400px){.dk .fz-case h3{font-size:30px;line-height:36px}.dk .fz-case p{font-size:20px;line-height:30px}}
+
 </style>
 </head>
 <body>
@@ -2043,8 +2069,8 @@ body:has(#r-lib),body:has(#r-lib) .dk{background:var(--canvas)}
   const q = $('#rs-q');
   if (q) {
     const box = q.closest('.fz-search'), tabs = $$('.fz-tabs [data-f]'), status = $('#rs-status'), empty = $('#rs-empty'), feat = $('#r-feat');
-    const ids = ['r-blog', 'r-play', 'r-web', 'r-tools', 'r-compare', 'r-gloss'], secs = ids.map(i => document.getElementById(i));
-    const names = { all: 'resources', 'r-blog': 'articles', 'r-play': 'playbooks', 'r-web': 'webinars', 'r-tools': 'free tools', 'r-compare': 'comparisons' };
+    const ids = ['r-blog', 'r-cases', 'r-play', 'r-web', 'r-compare', 'r-gloss'], secs = ids.map(i => document.getElementById(i));
+    const names = { all: 'resources', 'r-blog': 'blog posts', 'r-cases': 'case studies', 'r-play': 'playbooks', 'r-web': 'webinars', 'r-compare': 'comparisons' };
     tabs.forEach(b => { const s = document.getElementById(b.dataset.f); if (s) b.insertAdjacentHTML('beforeend', `<em>${$$('[data-item]', s).length}</em>`); });
     const hl = (el, s) => { $$('mark.fz-hit', el).forEach(m => m.replaceWith(m.textContent)); el.normalize(); if (!s) return;
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), hits = []; let n;
