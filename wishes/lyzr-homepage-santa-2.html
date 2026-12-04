@@ -14157,7 +14157,7 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
     return { chest: [ox + .55, by + .1, oz], nose: [ox + 2.1, by + .95 + nod, oz] };
   }
   function build(t, noHat) {
-    var m = new Mesh(), b = Math.sin(t / .42 * Math.PI * 2) * .045, wave = Math.sin(t * 9) * .45;
+    var m = new Mesh(), b = Math.sin(t / .42 * Math.PI * 2) * .045, wave = Math.sin(t / CYC * Math.PI * 2) * .45;
     /* sleigh: painted tub, high back, gold trim and runners */
     m.ell([-1.2, 1.0 + b, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], 1.75, .62, .92, C.paint, 4, 24, 12);
     m.ell([-2.55, 1.55 + b, 0], nrm([1, .25, 0]), nrm([-.25, 1, 0]), [0, 0, 1], .42, .95, .92, C.paint, 4, 16, 10);
@@ -14204,6 +14204,10 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
     m.path([d1.chest, add(d1.chest, [1.6, .1, 0]), d2.chest], .022, '#4A2A14', 3);
     return m;
   }
+  /* every motion repeats every CYC seconds, so a loop of FR frames is built once and replayed */
+  var CYC = .84, FR = 28, pre = [[], []];
+  function meshAt(k, h) { var c = pre[h ? 1 : 0]; if (!c[k]) { var m = build(k / FR * CYC, h);
+      c[k] = { p: new Float32Array(m.p), n: new Float32Array(m.n), c: new Float32Array(m.c), m: new Float32Array(m.m), i: new Uint16Array(m.i) }; } return c[k]; }
   function Renderer(cv) {
     var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true });
     if (!gl) return null;
@@ -14214,18 +14218,24 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
     var buf = {}, loc = {}; ['p', 'n', 'c', 'm'].forEach(function (k) { buf[k] = gl.createBuffer(); loc[k] = gl.getAttribLocation(pr, k); }); var bi = gl.createBuffer();
     var uMvp = gl.getUniformLocation(pr, 'mvp'), uEye = gl.getUniformLocation(pr, 'eye');
     var eye = [-.6, 4.3, 18], V = look(eye, [2.75, 1.85, 0], [0, 1, 0]);
+    var gpu = [[], []], P = mul(persp(.29, cv.width / cv.height, .5, 60), V);
+    function frame(k, h) { var g = gpu[h ? 1 : 0]; if (!g[k]) { var m = meshAt(k, h), o = { cnt: m.i.length };
+        ['p', 'n', 'c', 'm'].forEach(function (q) { o[q] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o[q]); gl.bufferData(gl.ARRAY_BUFFER, m[q], gl.STATIC_DRAW); });
+        o.i = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, o.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.i, gl.STATIC_DRAW); g[k] = o; } return g[k]; }
+    gl.uniformMatrix4fv(uMvp, false, P); gl.uniform3fv(uEye, eye);
     return { draw: function (t, noHat) {
-      var m = build(t, noHat);
-      [['p', 3], ['n', 3], ['c', 3], ['m', 1]].forEach(function (k) { gl.bindBuffer(gl.ARRAY_BUFFER, buf[k[0]]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m[k[0]]), gl.DYNAMIC_DRAW);
-        gl.enableVertexAttribArray(loc[k[0]]); gl.vertexAttribPointer(loc[k[0]], k[1], gl.FLOAT, false, 0, 0); });
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(m.i), gl.DYNAMIC_DRAW);
+      var g = frame(Math.floor((t % CYC) / CYC * FR) % FR, !!noHat);
+      [['p', 3], ['n', 3], ['c', 3], ['m', 1]].forEach(function (k) { gl.bindBuffer(gl.ARRAY_BUFFER, g[k[0]]); gl.enableVertexAttribArray(loc[k[0]]); gl.vertexAttribPointer(loc[k[0]], k[1], gl.FLOAT, false, 0, 0); });
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.i);
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix4fv(uMvp, false, mul(persp(.29, cv.width / cv.height, .5, 60), V)); gl.uniform3fv(uEye, eye);
-      gl.drawElements(gl.TRIANGLES, m.i.length, gl.UNSIGNED_SHORT, 0);
+      gl.drawElements(gl.TRIANGLES, g.cnt, gl.UNSIGNED_SHORT, 0);
     } };
   }
   window.LyzrSleigh3D = {
     ok: !!(function () { try { return document.createElement('canvas').getContext('webgl'); } catch (e) { return null; } })(),
+    /* build the frame loop ahead of the ride, a few frames per idle slice, so the ride itself never stalls */
+    warm: function (both) { var k = 0, n = FR * (both ? 2 : 1), idle = window.requestIdleCallback || function (f) { return setTimeout(f, 16); };
+      (function step() { var e = performance.now(); while (k < n && performance.now() - e < 8) { meshAt(k % FR, k >= FR); k++; } if (k < n) idle(step); })(); },
     mount: function (el) {
       var r0 = el.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement('canvas');
       cv.width = Math.round(r0.width * dpr); cv.height = Math.round(r0.height * dpr); cv.style.cssText = 'display:block;width:100%;height:100%';
@@ -14308,22 +14318,27 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
         var sl = document.createElement('div'); sl.className = 'xm-sleigh'; sl.innerHTML = SCENE; document.body.appendChild(sl);
         var is3d = window.LyzrSleigh3D && LyzrSleigh3D.ok && LyzrSleigh3D.mount(sl); if (!is3d) sl.innerHTML = SCENE;
         var W = sl.offsetWidth, H = sl.offsetHeight, hr = hero.getBoundingClientRect(), sy = scrollY;
-        var baseY = hr.bottom + sy - H - 14, x0 = -W - 20, x1 = Math.min(innerWidth - W - 16, innerWidth * .9 - W);
-        /* semicircular arc: rise from the hero floor, over the fold, settle at the right */
+        var baseY = hr.bottom + sy - H - 14, x0 = -W - 20, x1 = innerWidth + 20;
+        /* semicircular arc, sampled by distance so the speed stays even from edge to edge */
         var top = hr.top + sy + (innerWidth < 600 ? 70 : 96), A = Math.max(50, Math.min(hr.height * .42, 300, baseY - top));
-        var cx = (x0 + x1) / 2, rx = (x1 - x0) / 2, steps = 48, kf = [];
-        for (var i = 0; i <= steps; i++) { var th = Math.PI * (1 - i / steps), x = cx + rx * Math.cos(th), y = baseY - A * Math.sin(th);
+        var cx = (x0 + x1) / 2, rx = (x1 - x0) / 2, N = 160, pts = [], len = 0;
+        for (var i = 0; i <= N; i++) { var th = Math.PI * (1 - i / N), x = cx + rx * Math.cos(th), y = baseY - A * Math.sin(th);
           var tilt = Math.max(-9, Math.min(9, Math.atan2(-A * Math.cos(th), rx * Math.sin(th) + 1e-3) * 180 / Math.PI * .35));
-          kf.push({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + (-tilt) + 'deg)' }); }
-        var dur = Math.max(6000, (x1 - x0) * 5);
-        var a = sl.animate(kf, { duration: dur, easing: 'cubic-bezier(.35,.05,.45,1)', fill: 'forwards' });
-        var trail = setInterval(function () { var m = new DOMMatrixReadOnly(getComputedStyle(sl).transform); spark(m.m41 + W * (is3d ? .3 : .08), m.m42 + H * .78); if (Math.random() < .4) spark(m.m41 + W * (is3d ? .45 : .4), m.m42 + H * .9); }, 60);
-        a.onfinish = function () {
-          clearInterval(trail);
-          var m = new DOMMatrixReadOnly(getComputedStyle(sl).transform), hx = m.m41 + W * (is3d ? .44 : 100 / 430), hy = m.m42 + H * (is3d ? .2 : 14 / 150);
+          if (i) len += Math.hypot(x - pts[i - 1].x, y - pts[i - 1].y); pts.push({ x: x, y: y, r: -tilt, d: len }); }
+        function at(p) { var d = p * len, k = 1; while (k < N && pts[k].d < d) k++; var a0 = pts[k - 1], a1 = pts[k], f = (d - a0.d) / (a1.d - a0.d || 1);
+          return { x: a0.x + (a1.x - a0.x) * f, y: a0.y + (a1.y - a0.y) * f, r: a0.r + (a1.r - a0.r) * f }; }
+        var kf = []; for (i = 0; i <= 60; i++) { var q = at(i / 60); kf.push({ transform: 'translate(' + q.x + 'px,' + q.y + 'px) rotate(' + q.r + 'deg)' }); }
+        var dur = Math.max(6200, len * 3.6), popAt = .76;
+        var snap = window.LyzrCap3D && LyzrCap3D.ok && LyzrCap3D.snapshot(160, .4);
+        var a = sl.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' });
+        var trail = setInterval(function () { var p = (a.currentTime || 0) / dur; if (p >= 1) return; var q = at(p);
+          spark(q.x + W * (is3d ? .3 : .08), q.y + H * .78); if (Math.random() < .4) spark(q.x + W * (is3d ? .45 : .4), q.y + H * .9); }, 60);
+        a.onfinish = function () { clearInterval(trail); sl.remove(); };
+        setTimeout(function () {
+          var q = at(popAt), hx = q.x + W * (is3d ? .44 : 100 / 430), hy = q.y + H * (is3d ? .2 : 14 / 150);
           sl.dataset.nohat = 1; dust(hx, hy, 18);
-          sl.animate([{ opacity: 1, transform: m.toString() }, { opacity: 0, transform: m.translate(W * .23, H * .1).scale(.6).toString() }], { duration: 450, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { sl.remove(); };
-          var b = capBox(), c = document.createElement('div'); c.className = 'xm-cap'; var snap = window.LyzrCap3D && LyzrCap3D.ok && LyzrCap3D.snapshot(160, .4); c.innerHTML = snap ? '<img src="' + snap + '" alt="" style="display:block;width:100%;height:100%">' : CAP; c.style.width = c.style.height = b.w + 'px'; document.body.appendChild(c);
+          if (!is3d) sl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'forwards' });
+          var b = capBox(), c = document.createElement('div'); c.className = 'xm-cap'; c.innerHTML = snap ? '<img src="' + snap + '" alt="" style="display:block;width:100%;height:100%">' : CAP; c.style.width = c.style.height = b.w + 'px'; document.body.appendChild(c);
           var sx0 = hx - b.w / 2, sy0 = hy - b.w * .5, tx = b.x, ty = b.y + scrollY, mx = (sx0 + tx) / 2, my = Math.min(sy0, ty) - 140;
           var f = c.animate([
             { transform: 'translate(' + sx0 + 'px,' + sy0 + 'px) scale(.4) rotate(0deg)', opacity: 0 },
@@ -14333,9 +14348,9 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
             { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(1) rotate(-368deg)', opacity: 1 }
           ], { duration: 1700, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
           f.onfinish = function () { c.remove(); seat(); };
-        };
+        }, dur * popAt);
       }
-      function start() { if (reduce || scrollY > hero.offsetHeight * .6) { seat(); return; } setTimeout(ride, 700); }
+      function start() { if (reduce || scrollY > hero.offsetHeight * .6) { seat(); return; } if (window.LyzrSleigh3D && LyzrSleigh3D.ok) LyzrSleigh3D.warm(true); setTimeout(ride, 900); }
       if (document.readyState === 'complete') start(); else addEventListener('load', start);
     })();
   </script>
