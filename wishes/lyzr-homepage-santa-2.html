@@ -8781,6 +8781,9 @@
     .xm-sleigh { position: absolute; z-index: 60; left: 0; top: 0; width: 300px; height: 105px; pointer-events: none; will-change: transform, opacity; }
     .xm-sleigh svg, .xm-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .xm-cap { position: absolute; z-index: 61; left: 0; top: 0; width: 36px; height: 36px; pointer-events: none; will-change: transform; }
+    .xm-spark { position: absolute; z-index: 59; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fff6dc 0 24%, rgba(232,158,40,.95) 42%, rgba(232,158,40,0) 72%); }
+    .xm-spark--x::before, .xm-spark--x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 340%; height: 1px; background: linear-gradient(90deg, transparent, rgba(236,170,60,.9), transparent); transform: translate(-50%,-50%); }
+    .xm-spark--x::after { transform: translate(-50%,-50%) rotate(90deg); }
     .xm-dust { position: absolute; z-index: 59; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle at 35% 35%, #fff 0 35%, #B8CCE2 100%); }
     .nx-logo { position: relative; overflow: visible !important; }
@@ -14294,17 +14297,27 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
         d.animate([{ opacity: .95, transform: 'translate(0,0) scale(1)' }, { opacity: 0, transform: 'translate(' + (-20 - Math.random() * 30) + 'px,' + (6 + Math.random() * 18) + 'px) scale(.3)' }],
           { duration: 900 + Math.random() * 500, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { this.effect.target.remove(); }; } }
 
+      function spark(x, y) { var d = document.createElement('i'), s = 3 + Math.random() * 4, x2 = Math.random() < .25;
+        d.className = 'xm-spark' + (x2 ? ' xm-spark--x' : ''); if (x2) s += 2; d.style.width = d.style.height = s + 'px';
+        d.style.left = x + (Math.random() - .5) * 14 + 'px'; d.style.top = y + (Math.random() - .5) * 12 + 'px'; document.body.appendChild(d);
+        d.animate([{ opacity: 0, transform: 'scale(.2)' }, { opacity: 1, transform: 'scale(1)', offset: .15 }, { opacity: .75, transform: 'translate(' + (-6 - Math.random() * 10) + 'px,' + (8 + Math.random() * 14) + 'px) scale(.8) rotate(45deg)', offset: .6 }, { opacity: 0, transform: 'translate(' + (-10 - Math.random() * 14) + 'px,' + (20 + Math.random() * 24) + 'px) scale(.2) rotate(90deg)' }],
+          { duration: 1100 + Math.random() * 900, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { this.effect.target.remove(); }; }
+
       /* ---- the ride ---- */
       function ride() {
         var sl = document.createElement('div'); sl.className = 'xm-sleigh'; sl.innerHTML = SCENE; document.body.appendChild(sl);
         var is3d = window.LyzrSleigh3D && LyzrSleigh3D.ok && LyzrSleigh3D.mount(sl); if (!is3d) sl.innerHTML = SCENE;
         var W = sl.offsetWidth, H = sl.offsetHeight, hr = hero.getBoundingClientRect(), sy = scrollY;
         var baseY = hr.bottom + sy - H - 14, x0 = -W - 20, x1 = Math.min(innerWidth - W - 16, innerWidth * .9 - W);
-        var steps = 24, kf = [];
-        for (var i = 0; i <= steps; i++) { var t = i / steps; kf.push({ transform: 'translate(' + (x0 + (x1 - x0) * t) + 'px,' + (baseY - Math.sin(t * Math.PI * 3) * 10 - Math.sin(t * Math.PI) * 26) + 'px)' }); }
-        var dur = Math.max(5200, (x1 - x0) * 4.6);
-        var a = sl.animate(kf, { duration: dur, easing: 'cubic-bezier(.25,.1,.3,1)', fill: 'forwards' });
-        var trail = setInterval(function () { var m = new DOMMatrixReadOnly(getComputedStyle(sl).transform); dust(m.m41 + W * .05, m.m42 + H * .86, 2); dust(m.m41 + W * .62, m.m42 + H * .84, 1); dust(m.m41 + W * .88, m.m42 + H * .82, 1); }, 70);
+        /* semicircular arc: rise from the hero floor, over the fold, settle at the right */
+        var top = hr.top + sy + (innerWidth < 600 ? 70 : 96), A = Math.max(50, Math.min(hr.height * .42, 300, baseY - top));
+        var cx = (x0 + x1) / 2, rx = (x1 - x0) / 2, steps = 48, kf = [];
+        for (var i = 0; i <= steps; i++) { var th = Math.PI * (1 - i / steps), x = cx + rx * Math.cos(th), y = baseY - A * Math.sin(th);
+          var tilt = Math.max(-9, Math.min(9, Math.atan2(-A * Math.cos(th), rx * Math.sin(th) + 1e-3) * 180 / Math.PI * .35));
+          kf.push({ transform: 'translate(' + x + 'px,' + y + 'px) rotate(' + (-tilt) + 'deg)' }); }
+        var dur = Math.max(6000, (x1 - x0) * 5);
+        var a = sl.animate(kf, { duration: dur, easing: 'cubic-bezier(.35,.05,.45,1)', fill: 'forwards' });
+        var trail = setInterval(function () { var m = new DOMMatrixReadOnly(getComputedStyle(sl).transform); spark(m.m41 + W * (is3d ? .3 : .08), m.m42 + H * .78); if (Math.random() < .4) spark(m.m41 + W * (is3d ? .45 : .4), m.m42 + H * .9); }, 60);
         a.onfinish = function () {
           clearInterval(trail);
           var m = new DOMMatrixReadOnly(getComputedStyle(sl).transform), hx = m.m41 + W * (is3d ? .44 : 100 / 430), hy = m.m42 + H * (is3d ? .2 : 14 / 150);
