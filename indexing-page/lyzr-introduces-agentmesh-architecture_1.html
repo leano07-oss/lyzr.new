@@ -1,0 +1,893 @@
+<!doctype html><html lang="en"><head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%274%27 fill=%27%23FE4B1E%27/%3E%3C/svg%3E">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentMesh: The Future of Multi-Agent AI Architecture</title>
+<meta name="description" content="AgentMesh: the future of multi-agent architecture for achieving general intelligence.">
+<!-- target URL: lyzr.ai/case-studies/agentic-procurement/ -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* legacy diagram tokens (the two diagrams below are carried over unchanged) */
+:root{
+  /* ---- base palette --------------------------------------------------- */
+  --orange:#FE4B1E;        /* dominant brand primary, the ONE accent per view */
+  --navy:#043E77;          /* supporting brand primary, data visuals, panel-navy */
+  --forest:#063B28;        /* secondary colour-blocking panel */
+  --oxblood:#593D3D;       /* secondary colour-blocking panel */
+  --stone:#A8A298;         /* warm neutral, pairs with anything */
+  --off-white:#FAFAF9;     /* page background ink */
+  --black:#1F2022;         /* primary text + default button fill */
+  --grey-100:#F1F0EE;
+  --grey-200:#E3E1DE;
+  --grey-300:#CFCCC7;
+  --grey-400:#B8B4AD;
+  --grey-600:#8A857C;
+  --grey-700:#6B675F;
+  --status-positive:#2F8F5B;
+
+  /* ---- semantic colour ------------------------------------------------- */
+  --bg:var(--off-white);
+  --surface:#FFFFFF;
+  --fill:var(--grey-100);
+  --line:var(--grey-200);
+  --text:var(--black);
+  --text-soft:var(--grey-700);
+  --text-muted:var(--grey-600);
+  --accent:var(--orange);
+  --data:var(--navy);
+  --panel-navy:var(--navy);
+  --panel-oxblood:var(--oxblood);
+  --panel-forest:var(--forest);
+
+  /* ---- type -------------------------------------------------------------
+     sans carries everything read (Regular weight only, never bold/italic);
+     mono carries everything looked-up (always uppercase). */
+  --font-sans:"Aeonik","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* ---- grid / spacing ---------------------------------------------------
+     12 columns inside grid-margin, grid-col (88px) wide, grid-gutter apart. */
+  --grid-frame:1440px;
+  --grid-content:1320px;
+  --grid-margin:60px;
+  --grid-gutter:24px;
+  --grid-col:88px;
+
+  --space-16:16px;
+  --space-18:18px;
+  --space-20:20px;
+  --space-24:24px;
+  --space-28:28px;
+  --space-32:32px;
+  --space-40:40px;
+  --space-48:48px;
+  --space-52:52px;
+  --space-60:60px;
+
+  /* responsive spacing (tablet 768-1199px / mobile ≤767px) */
+  --grid-margin-tablet:40px;
+  --grid-margin-mobile:20px;
+  --grid-gutter-tablet:20px;
+  --grid-gutter-mobile:16px;
+  --space-48-tablet:36px;
+  --space-48-mobile:24px;
+  --space-24-tablet:20px;
+  --space-24-mobile:16px;
+  --card-padding-tablet:24px;
+  --card-padding-mobile:20px;
+
+  /* ---- radius -------------------------------------------------------------
+     buttons + cards + panels + icon tiles are 4px, never pill; only pills/
+     toggles/tab tracks use radius-full. */
+  --radius-sm:4px;   /* buttons */
+  --radius-md:4px;   /* cards, media frames, colour panels, icon tiles */
+  --radius-lg:8px;   /* nested product-UI elements */
+  --radius-full:999px; /* pills, toggles, tab-bar track */
+
+  /* ---- shadow -------------------------------------------------------------- */
+  --shadow-ui:none;
+  /* compare-stage card: soft ambient lift + an off-axis inset line (instead of
+     a flat uniform border ring) for a touch more depth on the drag-to-compare
+     panel; one var each so the multi-layer value is never retyped */
+  --shadow-compare:none;
+  --shadow-compare-hover:none;
+
+  /* ---- breakpoints (reference only, @media queries below use the raw px) */
+  --bp-desktop-min:1200px;
+  --bp-tablet-min:768px;
+
+  /* ---- type scale (desktop) ---------------------------------------------
+     named after the .t-* / .ws-label classes that call them; each class
+     rule below reads these instead of hardcoding px, so the two @media
+     blocks further down only need to redefine the variables that actually
+     change per breakpoint. */
+  --t-caption-size:14px;  --t-caption-line:18px;  --t-caption-weight:400;
+  --t-para-size:18px;     --t-para-line:30px;     --t-para-weight:400;
+  --t-subhead-size:24px;  --t-subhead-line:26px;  --t-subhead-tracking:-.01em;  --t-subhead-weight:500;
+  --t-small-size:36px;    --t-small-line:38px;    --t-small-tracking:-.018em;   --t-small-weight:var(--t-caption-weight);
+  --t-large-size:48px;    --t-large-line:52px;    --t-large-tracking:-.022em;   --t-large-weight:var(--t-caption-weight);
+  --t-hero-size:64px;     --t-hero-line:68px;     --t-hero-tracking:-.026em;    --t-hero-weight:500;
+  --t-xl-size:90px;       --t-xl-line:94px;       --t-xl-tracking:-.03em;       --t-xl-weight:500;
+  --ws-label-size:14px;   --ws-label-line:20px;   --ws-label-tracking:.06em;
+
+  /* stat-figure numerals, the large callout number in a stat tile/card
+     (diagram titles, compare-stats figures); shared so both read identically */
+  --t-stat-size:23px;     --t-stat-line:1.15;      --t-stat-weight:500;
+}
+:root{ --modal-overlay:rgba(31,32,34,.62) }
+:root{
+  --arch-dot:rgba(31,32,34,.055);
+  --arch-dot-size:18px;
+}
+:root{
+  /* ---- page-scoped tokens (case-study report pattern only) --------------
+     Measures (max-width) and one-off font sizes used across this page's
+     .cs-* classes, pulled into :root so each value lives in one place.
+     Where a size matches the shared type scale it points straight at that
+     variable (lyzr-design-tokens.css) instead of duplicating a number. */
+
+  /* measures */
+  --cs-measure-hero-h1:22ch;
+  --cs-measure-hero-deck:52ch;
+  --cs-measure-hstat-l:200px;
+  --cs-measure-fig-l:30ch;
+  --cs-measure-lede:62ch;
+  --cs-measure-body:80ch;
+  --cs-measure-sec-h2:36ch;
+  --cs-measure-diagram-v:38ch;
+  --cs-measure-cta-h2:26ch;
+  --cs-measure-cta-p:56ch;
+
+  /* page-local font sizes (no shared type-scale step at these values) */
+  --cs-fs-17:17px;
+  --cs-fs-16:16px;
+  --cs-fs-15:15px;
+  --cs-fs-14-5:14.5px;
+  --cs-fs-13-5:13.5px;
+  --cs-fs-13:13px;
+  --cs-fs-12-5:12.5px;
+  --cs-fs-12:12px;
+  --cs-fs-11-5:11.5px;
+  --cs-fs-11:11px;
+}
+:root{--font-sans:"Aeonik","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#FAFAF9;color:#1F2022;font-family:var(--font-sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1440px;margin:0 auto}
+</style>
+<style>
+/* diagram components (architecture flow, scale-to-fit canvas, modal, before/after compare) */
+/* ============================================================================
+   SYSTEM ARCHITECTURE DIAGRAM, .ws-archdiagram  (v2, glance-legible)
+   A single left-to-right flow (role-coded node → node → node ← reference
+   node), a down-trunk into a fan-out of leaf engines with their captions
+   set OUTSIDE the box, then a feed rail + legend. Every node is title +
+   one short line, detail lives in the .cs-rows list below the diagram,
+   never crammed into the box. Pure flexbox: nothing here is hand-measured
+   pixels, so it never overflows or clips at any width. Colour encodes
+   role (start / gateway / orchestrator / reference), same device the
+   reference flow this was modelled on uses, a deliberate, scoped
+   exception to the one-accent-per-view rule, same as a legend or chart.
+   Radius is the standard --radius-md (4px) throughout, per tokens.
+   ============================================================================ */
+
+.ws-archdiagram{position:relative}
+.ws-archdiagram-head{text-align:center;margin-bottom:var(--space-28)}
+.ws-archdiagram-title{font-weight:var(--t-stat-weight);font-size:var(--t-stat-size);letter-spacing:-.01em;color:var(--text);margin:0 0 8px}
+.ws-archdiagram-subtitle{font-size:15px;line-height:1.55;color:var(--text-soft);max-width:64ch;margin:0 auto}
+
+.ws-arch-flow{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:34px 36px 40px;overflow-x:auto;
+  background-image:radial-gradient(var(--arch-dot) 1px,transparent 1px);background-size:var(--arch-dot-size) var(--arch-dot-size)}
+
+/* ============================================================================
+   SCALE-TO-FIT DIAGRAM CANVAS, .ws-diagramscale
+   Generic wrapper for a diagram/figure that must always be visible in a
+   single view, never behind its own horizontal scrollbar and never
+   clipped. The inner "stage" lays out at its natural (unconstrained)
+   width; fitDiagramScale() (see the page script block) measures that
+   width against the available container width and applies a CSS
+   transform:scale() so the whole figure always shrinks to fit, on any
+   viewport, instead of requiring interaction just to see its shape.
+   Reused by both .ws-archdiagram (below) and .ws-compare (further down).
+   Structure: .ws-diagramscale (plain positioning wrapper) > -scaler (JS
+   sets height to the rendered size) > -stage (the actual content, this
+   is what carries the card chrome: dotted background, border, padding ,
+   plus transform-origin:top left and the scale transform), plus an
+   optional -zoom button, a sibling of -stage inside -scaler so it never
+   scales down with the figure. The card chrome lives on -stage, not the
+   outer wrapper, on purpose: -stage is also the exact node that moves
+   into a .ws-modal on zoom (see reparentIntoModal() in the page script),
+   so the modal view keeps the identical look and feel automatically,
+   with nothing left behind. -stage is also centred (margin:auto) inside
+   -scaler, so it never sits flush-left when it's narrower than the
+   available width. */
+
+.ws-diagramscale{position:relative}
+.ws-diagramscale-scaler{position:relative}
+.ws-diagramscale-stage{transform-origin:top left;width:max-content;margin:0 auto;
+  position:relative;border-radius:var(--radius-md);
+  background-color:var(--surface);
+  background-image:radial-gradient(var(--arch-dot) 1px,transparent 1px);
+  background-size:var(--arch-dot-size) var(--arch-dot-size);
+  overflow:hidden}
+.ws-diagramscale-zoom{position:absolute;top:0;right:0;width:34px;height:34px;border-radius:var(--radius-sm);background:var(--black);color:#fff;display:grid;place-items:center;border:0;cursor:pointer;transition:background .2s;padding:0;z-index:5}
+.ws-diagramscale-zoom:hover{background:var(--accent)}
+.ws-diagramscale-zoom svg{width:16px;height:16px;display:block}
+
+/* ============================================================================
+   MODAL / LIGHTBOX, .ws-modal
+   A generic full-screen overlay for showing one piece of detail content
+   (a diagram, a larger figure) on demand. Trigger with any button that
+   calls openWsModal('<modal id>'); see the page script block. A modal
+   that hosts a .ws-diagramscale-stage/.ws-compare-stage re-parents that
+   one stage element in on open and back to its inline home on close
+   (see reparentIntoModal() in the page script) rather than duplicating
+   the markup, so there is exactly one source of truth for the figure.
+   ============================================================================ */
+
+:root{ --modal-overlay:rgba(31,32,34,.62) }
+
+.ws-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:64px 24px}
+.ws-modal.open{display:flex}
+.ws-modal-overlay{position:absolute;inset:0;background:var(--modal-overlay)}
+.ws-modal-panel{position:relative;background:var(--bg);border-radius:var(--radius-md);border:1px solid var(--line);max-width:1360px;width:100%;max-height:calc(100vh - 128px);overflow:auto;padding:var(--space-40)}
+.ws-modal-eyebrow{margin-bottom:var(--space-24)}
+.ws-modal-close{position:fixed;top:24px;right:24px;width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;z-index:1001;color:var(--text)}
+.ws-modal-close svg{width:16px;height:16px}
+.ws-modal-close:hover{background:var(--fill)}
+
+/* ============================================================================
+   BEFORE / AFTER WORKFLOW, .ws-compare  (v5, real image-reveal drag-to-compare)
+   Matches the reference pattern exactly: two fixed-coordinate SVG diagrams
+   (not reflowing HTML cards) stacked in the same box, "After Lyzr" in
+   normal flow (its height sets the card's height), "Before Lyzr" absolutely
+   layered on top and clipped to a --pos custom property. Because each panel
+   is a hand-drawn SVG at a fixed viewBox, not text that reflows, the
+   clip-path never cuts mid-word or lets one panel's content bleed into the
+   other's, dragging the handle just reveals/hides pre-rendered pixels,
+   like an image-comparison slider. "Before" stays fully neutral (grey/
+   black/white); "after" carries the one orange accent (chip + numbered
+   badges + arrows + handle) plus the status-positive green outcome tile ,
+   never both colours on the same panel. Sits on the same scale-to-fit
+   canvas as .ws-archdiagram (see fitDiagramScale() in the page script).
+   ============================================================================ */
+
+:root{
+  --arch-dot:rgba(31,32,34,.055);
+  --arch-dot-size:18px;
+}
+
+.ws-compare{position:relative}
+.ws-compare-scaler{position:relative}
+
+.ws-compare-stage{position:relative;transform-origin:top left;margin:0 auto;
+  --pos:96%;border-radius:var(--radius-md);overflow:hidden;user-select:none;touch-action:pan-y;
+  background:var(--surface);border:1px solid var(--line)}
+
+.ws-compare-layer--bottom{position:relative}
+.ws-compare-layer--top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0);
+  background:var(--surface);border-right:1px solid var(--line)}
+
+.ws-compare-pane{padding:26px 30px var(--space-60)}
+.ws-compare-pane svg{display:block;margin-top:16px}
+
+.ws-compare-chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:var(--radius-full);background:var(--fill);border:1px solid var(--line);color:var(--text-soft)}
+.ws-compare-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--text-muted);flex:none}
+.ws-compare-chip--after{background:var(--status-positive);border-color:var(--status-positive);color:#fff}
+.ws-compare-chip--after .dot{background:#fff}
+
+.ws-compare-strap{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--text-soft)}
+
+.ws-compare-stats{margin-top:var(--space-52);display:flex;align-items:stretch;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--fill);padding:16px 20px;flex-wrap:wrap}
+.ws-compare-stats div{flex:1 1 140px}
+.ws-compare-stats b{display:block;font-weight:var(--t-stat-weight);font-size:var(--t-stat-size);color:var(--text);line-height:var(--t-stat-line)}
+.ws-compare-stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--text-soft)}
+
+/* --- drag handle --- */
+.ws-compare-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--accent);
+  z-index:5;cursor:ew-resize;transform:translateX(-1px)}
+.ws-compare-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;
+  border-radius:50%;background:#fff;border:1.5px solid var(--accent);display:flex;align-items:center;
+  justify-content:center;gap:3px;color:var(--accent);
+  transition:transform .2s}
+.ws-compare-knob svg{width:13px;height:13px;display:block}
+.ws-compare-handle:hover .ws-compare-knob{transform:translate(-50%,-50%) scale(1.07)}
+
+.ws-compare-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:6;
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-soft);
+  background:rgba(255,255,255,.94);border:1px solid var(--line);padding:7px 14px;border-radius:var(--radius-full);
+  pointer-events:none;transition:opacity .3s}
+.ws-compare-stage.touched .ws-compare-hint{opacity:0}
+
+@media (max-width:640px){
+  .ws-compare-pane{padding:20px 18px 22px}
+}
+
+
+.ws-label{font-family:var(--font-mono);font-size:14px;line-height:18px;text-transform:uppercase;color:#FF3300}
+.ws-diagramscale svg,.ws-compare svg,.ws-modal svg{display:block;max-width:100%}
+.ws-archdiagram{position:relative}
+.ws-archflow-legend{margin-top:20px;padding-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px}
+.ws-archflow-item{display:flex;align-items:center;gap:8px;font-size:12px}
+.ws-archflow-item .b{flex:none;width:18px;height:18px;border-radius:50%;background:var(--black);color:#fff;font-family:var(--font-mono);font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.ws-archflow-item .t{color:var(--text-soft);line-height:1.35}
+@media (max-width:960px){.ws-archflow-legend{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.ws-archflow-legend{grid-template-columns:1fr}}
+@media (max-width:1199px){.ws-modal{padding:48px 20px}.ws-modal-panel{padding:32px;max-height:calc(100vh - 96px)}}
+@media (max-width:767px){.ws-diagramscale-zoom{width:30px;height:30px}.ws-diagramscale-zoom svg{width:14px;height:14px}.ws-modal{padding:0}.ws-modal-panel{border-radius:0;max-width:none;width:100%;height:100%;max-height:100vh;padding:88px 20px 40px}.ws-modal-close{top:16px;right:16px;width:38px;height:38px}}
+</style>
+<style>/* ===== FIGMA "LYZR - TEST" TOKENS + COMPONENTS (Modules 2344:5002 / Solutions Pages 2344:5048) =====
+   Additive only: every name is --fg-* / .fg-*, so nothing existing is overridden and the page renders unchanged.
+   Values are read straight from the Figma variables. Where they differ from the live site tokens it is noted. */
+:root{
+  /* --- colour (Figma variable names in comments) --- */
+  --fg-canvas:#FAFAF9;            /* Canvas (0) */
+  --fg-white:#FFFFFF;
+  --fg-grey-900:#1F2022;          /* Grey (900) - text, secondary button */
+  --fg-grey-700:#6D675E;          /* Grey 700 (Subtext)  · site --grey-700 is #6B675F */
+  --fg-grey-400:#BAB4AC;          /* Grey 400 - row dividers, progress track · site is #B8B4AD */
+  --fg-grey-200:#E3E1DE;          /* Grey 200 - card border */
+  --fg-orange:#FF3300;            /* Orange variable · site accent is #FE4B1E */
+  --fg-orange-ui:#FE4B1E;         /* nav "Book a demo" fill + feature-list eyebrow (hard-coded in Figma) */
+  --fg-primary-blue:#111D39;      /* Color/Core Color/New Primary Blue - stat numerals */
+  --fg-blue:#003F7B;              /* Blue (icon tile) */
+  --fg-blue-panel:#043E77;        /* CTA panel fill (hard-coded) */
+  --fg-green:#003C27;             /* Green - testimonial panel, icon tile */
+  --fg-brown:#593132;             /* brown - icon tile */
+  --fg-ink:#070E1C;               /* feature-list item title */
+  --fg-hero-field:rgba(250,250,249,.6);
+
+  /* --- type (Aeonik TRIAL → --font-sans, JetBrains Mono → --font-mono; letter-spacing 0, Regular unless stated) --- */
+  --fg-t-hero:64px;   --fg-t-hero-lh:68px;      /* Title/Hero · Marketing/Display/Hero */
+  --fg-t-large:48px;  --fg-t-large-lh:52px;     /* Title/Large */
+  --fg-t-small:36px;  --fg-t-small-lh:42px;     /* Title/Small · Marketing/Heading/Small */
+  --fg-t-sub:24px;    --fg-t-sub-lh:30px;       /* Body/Subhead */
+  --fg-t-para:18px;   --fg-t-para-lh:24px;      /* Body/Para */
+  --fg-t-cap:14px;    --fg-t-cap-lh:18px;       /* Caption · Caption Mono (uppercase) */
+  --fg-t-blog:24px;   --fg-t-blog-lh:30px;  --fg-t-blog-w:500;   /* Blog/Title/S (Medium) */
+  --fg-t-logo:30px;   --fg-t-logo-track:2.4px;  --fg-t-logo-w:500; /* testimonial wordmark */
+  --fg-t-micro:12px;                                              /* compliance labels */
+
+  /* --- spacing --- */
+  --fg-space-s:24px;      /* Vertical Space / S */
+  --fg-space-48:48px;     /* Spacer 48 */
+  --fg-pad:60px;          /* section / grid margin */
+  --fg-gutter:24px;
+  --fg-frame:1440px; --fg-content:1320px;
+  --fg-gap-12:12px; --fg-gap-16:16px; --fg-gap-18:18px; --fg-gap-20:20px; --fg-gap-40:40px; --fg-gap-60:60px;
+  --fg-row-y:28px;        /* stat row + FAQ item vertical padding */
+  --fg-acc-y:24px;        /* accordion item vertical padding */
+
+  /* --- radius / borders / sizes --- */
+  --fg-r:4px;  --fg-r-lg:8px;  --fg-r-field:5px;  --fg-r-track:2px;  --fg-r-round:20px;
+  --fg-bw:1px;
+  --fg-btn-h:40px;  --fg-btn-px:16px;
+  --fg-field-h:60px;
+  --fg-tile:40px;   --fg-icon:24px;  --fg-arrow:40px;
+  --fg-card-pad:26px; --fg-card-pad-lg:40px; --fg-card-pad-blog:28px;
+  --fg-card-compact-h:328px;  --fg-card-award-h:320px;  --fg-card-blog-h:520px; --fg-blog-img-h:230px;
+  --fg-media-h:648px;
+  --fg-shadow:none;       /* Figma frames use no drop shadows */
+}
+@media (max-width:1199px){:root{--fg-pad:40px;--fg-t-hero:48px;--fg-t-hero-lh:52px;--fg-t-large:40px;--fg-t-large-lh:44px;--fg-t-small:30px;--fg-t-small-lh:36px;--fg-media-h:480px}}
+@media (max-width:767px){:root{--fg-pad:20px;--fg-gutter:16px;--fg-t-hero:36px;--fg-t-hero-lh:40px;--fg-t-large:30px;--fg-t-large-lh:34px;--fg-t-small:26px;--fg-t-small-lh:32px;--fg-t-sub:20px;--fg-t-sub-lh:26px;--fg-row-y:20px;--fg-media-h:260px}}
+
+/* type utilities */
+.fg-hero{font-size:var(--fg-t-hero);line-height:var(--fg-t-hero-lh);font-weight:400;letter-spacing:0}
+.fg-large{font-size:var(--fg-t-large);line-height:var(--fg-t-large-lh);font-weight:400;letter-spacing:0}
+.fg-small{font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);font-weight:400;letter-spacing:0}
+.fg-sub{font-size:var(--fg-t-sub);line-height:var(--fg-t-sub-lh);font-weight:400}
+.fg-para{font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);font-weight:400;color:var(--fg-grey-700)}
+.fg-cap{font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh)}
+.fg-eyebrow{font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);font-weight:400;text-transform:uppercase;color:var(--fg-orange)}
+
+[class^="fg-"],[class*=" fg-"]{box-sizing:border-box}
+/* shared frame */
+.fg-sec{background:var(--fg-canvas);padding:var(--fg-pad)}
+.fg-wrap{max-width:var(--fg-frame);margin:0 auto}
+
+/* buttons: 40px, 4px radius, 16px side padding; Primary = orange, Secondary = grey-900 */
+.fg-btn{display:inline-flex;align-items:center;justify-content:center;height:var(--fg-btn-h);padding:0 var(--fg-btn-px);border:0;border-radius:var(--fg-r);background:var(--fg-grey-900);color:#fff;font:400 var(--fg-t-para)/var(--fg-t-para-lh) var(--font-sans);white-space:nowrap;text-decoration:none;cursor:pointer}
+.fg-btn--primary{background:var(--fg-orange)}
+.fg-btn--nav{background:var(--fg-orange-ui);width:136px}
+
+/* arrow buttons (carousels): 40px circle. light = white fill; outline = 1px grey-900 border */
+.fg-arrow{width:var(--fg-arrow);height:var(--fg-arrow);border-radius:var(--fg-r-round);background:#fff;display:grid;place-items:center;border:0;padding:0;cursor:pointer;color:var(--fg-grey-900)}
+.fg-arrow--outline{border:var(--fg-bw) solid var(--fg-grey-900)}
+
+/* icon tile: 40px square, 4px radius, 24px icon; colourways Orange / Green / Blue / Brown */
+.fg-tile{width:var(--fg-tile);height:var(--fg-tile);border-radius:var(--fg-r);background:var(--fg-orange);display:grid;place-items:center;flex:none;color:#fff}
+.fg-tile--green{background:var(--fg-green)} .fg-tile--blue{background:var(--fg-blue)} .fg-tile--brown{background:var(--fg-brown)}
+.fg-tile svg,.fg-tile i{width:var(--fg-icon);height:var(--fg-icon)}
+
+/* Card/Marketing 424×258 · white, 1px grey-200, pad 40, gap 24 */
+.fg-card{background:#fff;border:var(--fg-bw) solid var(--fg-grey-200);border-radius:var(--fg-r);overflow:hidden}
+.fg-card--mkt{display:flex;flex-direction:column;gap:var(--fg-gap-40);padding:var(--fg-card-pad-lg)}
+.fg-card--mkt .fg-card-body{display:flex;flex-direction:column;gap:var(--fg-space-s)}
+.fg-card--mkt h3{margin:0;font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+/* Card/Compact 312×328 · pad 26 · icon top, copy bottom (space-between), copy gap 18 */
+.fg-card--compact{display:flex;flex-direction:column;justify-content:space-between;padding:var(--fg-card-pad);min-height:var(--fg-card-compact-h)}
+.fg-card--compact .fg-copy{display:flex;flex-direction:column;gap:var(--fg-gap-18)}
+.fg-card--compact h3{margin:0;font-size:var(--fg-t-sub);line-height:var(--fg-t-sub-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+.fg-card--compact p,.fg-card--mkt p{margin:0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-700)}
+.fg-cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--fg-gutter)}
+.fg-cards-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--fg-gutter)}
+@media (max-width:1199px){.fg-cards-4,.fg-cards-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.fg-cards-4,.fg-cards-3{grid-template-columns:1fr}.fg-card--compact{min-height:0;gap:var(--fg-gap-40)}}
+
+/* Section header: eyebrow + 48/52 title (760 max) left, 18/24 description (424) right, bottom-aligned */
+.fg-sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--fg-gutter);padding:var(--fg-pad);background:var(--fg-canvas)}
+.fg-sechead .fg-title{display:flex;flex-direction:column;gap:var(--fg-gap-12);max-width:760px}
+.fg-sechead h2{margin:0;font-size:var(--fg-t-large);line-height:var(--fg-t-large-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+.fg-sechead .fg-desc{max-width:424px;margin:0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-700)}
+@media (max-width:1199px){.fg-sechead{flex-direction:column;align-items:flex-start;gap:var(--fg-space-s)}}
+
+/* Layout/Stats: intro (423) left, rows (760) right; 64/68 numerals in primary blue; grey-400 bottom rule */
+.fg-stats{display:flex;justify-content:space-between;gap:var(--fg-gutter);padding:var(--fg-pad);background:var(--fg-canvas)}
+.fg-stats .fg-intro{display:flex;flex-direction:column;gap:var(--fg-space-s);width:423px;max-width:100%}
+.fg-stats h2{margin:0;font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+.fg-stats .fg-rows{width:760px;max-width:100%}
+.fg-stat-row{display:flex;align-items:center;gap:var(--fg-gap-20);padding:var(--fg-row-y) 0;border-bottom:var(--fg-bw) solid var(--fg-grey-400)}
+.fg-stat-num{flex:0 0 330px;font-size:var(--fg-t-hero);line-height:var(--fg-t-hero-lh);color:var(--fg-primary-blue)}
+.fg-stat-row p{flex:1;min-width:0;margin:0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-700)}
+@media (max-width:1199px){.fg-stats{flex-direction:column;gap:var(--fg-gap-40)}.fg-stat-num{flex-basis:200px}}
+@media (max-width:767px){.fg-stat-row{flex-direction:column;align-items:flex-start;gap:8px}.fg-stat-num{flex-basis:auto}}
+
+/* FAQ: intro (404) + accordion (725), 131 gap; item = grey-400 top/bottom rule, pad 28; open title grey-900, closed grey-700 */
+.fg-faq{display:flex;align-items:center;justify-content:center;gap:131px;padding:0 var(--fg-pad);background:#fff}
+.fg-faq .fg-intro{display:flex;flex-direction:column;gap:var(--fg-space-s);width:404px;max-width:100%}
+.fg-faq h2{margin:0;font-size:var(--fg-t-hero);line-height:var(--fg-t-hero-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+.fg-acc{width:725px;max-width:100%}
+.fg-acc-item{border-bottom:var(--fg-bw) solid var(--fg-grey-400);padding:var(--fg-row-y) 0}
+.fg-acc-item:first-child{border-top:var(--fg-bw) solid var(--fg-grey-400)}
+.fg-acc-q{display:flex;align-items:center;justify-content:space-between;gap:var(--fg-gap-16);width:100%;background:none;border:0;padding:0;text-align:left;font:400 var(--fg-t-sub)/var(--fg-t-sub-lh) var(--font-sans);color:var(--fg-grey-700);cursor:pointer}
+.fg-acc-item.is-open .fg-acc-q{color:var(--fg-grey-900)}
+.fg-acc-a{margin:var(--fg-gap-20) 0 0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-700)}
+@media (max-width:1199px){.fg-faq{flex-direction:column;align-items:flex-start;gap:var(--fg-gap-40);padding-top:var(--fg-pad);padding-bottom:var(--fg-pad)}}
+
+/* Accordion with progress (Layout/Text only): 4px grey-400 track, 60px orange active indicator, mono index */
+.fg-prog{height:4px;border-radius:var(--fg-r-track);background:var(--fg-grey-400);overflow:hidden;position:relative}
+.fg-prog::after{content:"";position:absolute;inset:0 auto 0 0;width:60px;border-radius:var(--fg-r-track);background:var(--fg-orange)}
+.fg-acc-head{display:flex;align-items:center;gap:var(--fg-gap-16)}
+.fg-acc-head .fg-eyebrow{flex:none}
+
+/* Testimonial: green panel, 1320×436, pad 84/220, centred; 36/42 quote white; round white arrows at the edges */
+.fg-testi{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--fg-space-s);min-height:372px;padding:84px 220px;border-radius:var(--fg-r);background:var(--fg-green);color:#fff;text-align:center}
+.fg-testi .fg-logo{font-weight:var(--fg-t-logo-w);font-size:var(--fg-t-logo);letter-spacing:var(--fg-t-logo-track);color:var(--fg-canvas)}
+.fg-testi blockquote{margin:0;font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh)}
+.fg-testi .fg-attr{font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh)}
+.fg-testi .fg-arrows{position:absolute;left:36px;right:36px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
+.fg-testi .fg-arrows .fg-arrow{pointer-events:auto}
+@media (max-width:1199px){.fg-testi{padding:64px 96px}}
+@media (max-width:767px){.fg-testi{padding:56px 20px 88px}.fg-testi .fg-arrows{top:auto;bottom:20px;transform:none;justify-content:center;gap:12px}}
+
+/* Logo cloud: centred 36/42 heading, 12 slots 170×52 in 6 columns × 2 rows */
+.fg-logos{background:var(--fg-canvas);padding:var(--fg-pad)}
+.fg-logos h2{margin:0 auto 82px;max-width:867px;text-align:center;font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+.fg-logo-grid{display:grid;grid-template-columns:repeat(6,170px);justify-content:space-between;row-gap:37px;max-width:1170px;margin:0 auto}
+.fg-logo-slot{height:52px;overflow:hidden}
+@media (max-width:1199px){.fg-logo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--fg-gutter)}}
+@media (max-width:767px){.fg-logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Text + image (Type 3): 48/52 title, 648px media with 4px radius, 60 gap */
+.fg-textimg{display:flex;flex-direction:column;gap:var(--fg-gap-60);background:var(--fg-canvas);padding:var(--fg-pad)}
+.fg-media{height:var(--fg-media-h);border-radius:var(--fg-r);background:#fff;overflow:hidden}
+.fg-media img{width:100%;height:100%;object-fit:cover}
+
+/* Hero (module page): 64/68 headline, 18/24 body, mono eyebrow grey-900 (module) or orange (solutions); input field 507×60 */
+.fg-hero-sec{background:var(--fg-canvas);padding:var(--fg-pad)}
+.fg-field{display:flex;align-items:center;justify-content:space-between;height:var(--fg-field-h);width:507px;max-width:100%;padding:0 10px 0 20px;border:var(--fg-bw) solid #fff;border-radius:var(--fg-r-field);background:var(--fg-hero-field)}
+
+/* Feature list with media: 536 copy + 648 media (3:4); icon row = 24px icon + 24/30 title in --fg-ink, hairline between items */
+.fg-feat{display:grid;grid-template-columns:536px 648px;justify-content:space-between;gap:var(--fg-gutter);background:var(--fg-canvas);padding:var(--fg-pad)}
+.fg-feat-item{display:flex;flex-direction:column;gap:var(--fg-gap-20);padding-bottom:var(--fg-space-s);border-bottom:var(--fg-bw) solid var(--fg-grey-200)}
+.fg-feat-item:last-child{border-bottom:0}
+.fg-feat-item h3{margin:0;display:flex;align-items:center;gap:var(--fg-gap-12);font-size:var(--fg-t-sub);line-height:var(--fg-t-sub-lh);font-weight:400;letter-spacing:0;color:var(--fg-ink)}
+@media (max-width:1199px){.fg-feat{grid-template-columns:1fr}}
+
+/* Awards card (carousel): 312×320, pad 26, logo top-left (100×28), copy bottom; 24 gap between cards */
+.fg-award{display:flex;flex-direction:column;justify-content:space-between;width:312px;flex:none;min-height:var(--fg-card-award-h);padding:var(--fg-card-pad);background:#fff;border:var(--fg-bw) solid var(--fg-grey-200);border-radius:var(--fg-r)}
+.fg-award-track{display:flex;gap:var(--fg-gutter);overflow-x:auto;scrollbar-width:none}
+
+/* Compliance standards: grey-900 panel, white 48/52 title + 18/24 body (424), badge row, 12px labels */
+.fg-comp{display:grid;grid-template-columns:minmax(0,648px) 424px;justify-content:space-between;gap:var(--fg-gutter);background:var(--fg-grey-900);color:#fff;padding:58px var(--fg-pad) 60px}
+.fg-comp h2{margin:0;font-size:var(--fg-t-large);line-height:var(--fg-t-large-lh);font-weight:400;letter-spacing:0}
+.fg-comp p{margin:0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh)}
+.fg-comp-labels{grid-column:1/-1;display:flex;justify-content:space-between;font-size:var(--fg-t-micro)}
+@media (max-width:1199px){.fg-comp{grid-template-columns:1fr}}
+
+/* Blog / related article card: white, 1px grey-200, 8px radius (the only 8px card), 230px image, pad 28 */
+.fg-blog{display:flex;flex-direction:column;min-height:var(--fg-card-blog-h);background:#fff;border:var(--fg-bw) solid var(--fg-grey-200);border-radius:var(--fg-r-lg);overflow:hidden}
+.fg-blog-img{height:var(--fg-blog-img-h);object-fit:cover;width:100%;background:var(--fg-grey-200)}
+.fg-blog-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:var(--fg-gap-16);padding:var(--fg-card-pad-blog)}
+.fg-blog-meta{display:flex;justify-content:space-between;font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);color:var(--fg-grey-700)}
+.fg-blog h3{margin:0;font-size:var(--fg-t-blog);line-height:var(--fg-t-blog-lh);font-weight:var(--fg-t-blog-w);letter-spacing:0;color:var(--fg-grey-900)}
+.fg-blog-act{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-grey-900)}
+
+/* CTA panel: navy 4px-radius panel, 40 inset, 48/52 grey-900 headline over image, secondary button */
+.fg-cta{position:relative;overflow:hidden;border-radius:var(--fg-r);background:var(--fg-blue-panel);padding:var(--fg-card-pad-lg);min-height:520px}
+.fg-cta h2{margin:0 0 var(--fg-space-48);max-width:1054px;font-size:var(--fg-t-large);line-height:var(--fg-t-large-lh);font-weight:400;letter-spacing:0;color:var(--fg-grey-900)}
+/* ===== CASE STUDY PAGES (Figma node 2350:6016), additive tokens + components ===== */
+:root{
+  /* colour (new Figma variables) */
+  --fg-grey-100:#F1F0EE;          /* Grey 100 - framed media backdrop */
+  --fg-grey-300:#D1CCC8;          /* Grey 300 - section rule, fact-table rows, hero meta text */
+  --fg-grey-800:#4C4745;          /* Grey 800 - article body copy, callout copy */
+  --fg-status-ok:#003C27;         /* table status marker (green) */
+  --fg-status-hot:#FF3300;        /* table status marker (orange) */
+  /* type */
+  --fg-t-metric:72px;  --fg-t-metric-lh:72px;       /* finding numeral "01" */
+  --fg-t-article:18px; --fg-t-article-lh:28px;      /* checklist / numbered-list text (28 leading) */
+  --fg-t-num:24px;     --fg-t-num-lh:28px;          /* number inside brown marker */
+  /* layout */
+  --fg-article-nav-w:312px;  --fg-article-w:920px;  --fg-reading-w:648px;  --fg-article-gap:88px;
+  --fg-hero-h:720px;  --fg-hero-copy-w:610px;  --fg-hero-gap:42px;
+  --fg-sec-gap:30px;  --fg-sep-gap:18px;  --fg-list-gap:24px;
+  --fg-check:24px;    --fg-check-icon:16px;  --fg-num:40px;  --fg-dot:8px;
+  --fg-callout-bar:3px;  --fg-callout-pad:24px;
+  --fg-row-min:64px;  --fg-cell-y:14px;  --fg-cell-x:18px;  --fg-col-key:320px;  --fg-fact-key:170px;
+  --fg-fig-pad-y:64px;  --fg-fig-pad-x:18px;  --fg-fig-h:384px;  --fg-fig-cap-w:720px;
+  --fg-result-gap:56px;  --fg-result-key:200px;  --fg-result-rule-h:128px;  --fg-result-pad:40px;
+  --fg-shadow-media:none;   /* Framed interface screenshot only; --fg-shadow stays none */
+  --fg-check-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M13.3328 4L6.0002 11.3328L2.6672 7.99971' stroke='%23FF3300' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+@media (max-width:1199px){:root{--fg-article-gap:40px;--fg-t-metric:56px;--fg-t-metric-lh:56px;--fg-fig-pad-y:40px;--fg-fig-h:300px;--fg-hero-h:auto}}
+@media (max-width:767px){:root{--fg-t-metric:48px;--fg-t-metric-lh:48px;--fg-result-gap:24px;--fg-result-key:auto;--fg-fig-pad-y:24px;--fg-fig-pad-x:12px;--fg-fig-h:200px;--fg-col-key:42%;--fg-fact-key:110px;--fg-cell-x:12px}}
+
+/* Case-study hero: green 1320×720, copy column 610 + image (radius only on the right corners), 42 gap */
+.fg-case-hero{display:flex;gap:var(--fg-hero-gap);height:var(--fg-hero-h);background:var(--fg-green);color:#fff;overflow:hidden}
+.fg-case-copy{display:flex;flex-direction:column;justify-content:space-between;width:var(--fg-hero-copy-w);flex:none}
+.fg-case-head{display:flex;flex-direction:column;gap:var(--fg-space-s)}
+.fg-case-head h1{margin:0;font-size:var(--fg-t-large);line-height:var(--fg-t-large-lh);font-weight:400;letter-spacing:0;color:#fff}
+.fg-case-head p{margin:0;font-size:var(--fg-t-sub);line-height:var(--fg-t-sub-lh);color:var(--fg-grey-200)}
+.fg-meta{display:flex;align-items:center;gap:var(--fg-gap-12);font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-grey-300)}
+.fg-meta i{display:block;width:var(--fg-space-s);height:1px;background:var(--fg-grey-400)}
+.fg-metrics{display:flex;gap:30px}
+.fg-metric{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fg-metric b{font-weight:400;font-size:var(--fg-t-large);line-height:var(--fg-t-large-lh);color:#fff}
+.fg-metric span{font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-grey-200)}
+.fg-case-img{flex:1;min-width:0;border-radius:0 var(--fg-r) var(--fg-r) 0;background-size:cover;background-position:center}
+@media (max-width:1199px){.fg-case-hero{flex-direction:column;gap:var(--fg-gap-40)}.fg-case-copy{width:auto;gap:var(--fg-gap-40)}.fg-case-img{min-height:320px;border-radius:var(--fg-r)}}
+@media (max-width:767px){.fg-metrics{flex-direction:column;gap:var(--fg-space-s)}}
+
+/* Case-study hero band: full-bleed green behind nav (40 top) + hero (96 below nav, 54 bottom) */
+.fg-case-band{background:var(--fg-green);padding:var(--fg-gap-40) max(var(--fg-pad),calc((100% - var(--fg-content))/2)) 54px;color:#fff}
+.fg-case-band .fg-case-hero{margin-top:56px}
+
+/* Article layout: sticky 312 "In this article" nav + 920 content column (648 reading width), 88 gap */
+.fg-article{display:grid;grid-template-columns:var(--fg-article-nav-w) minmax(0,var(--fg-article-w));gap:var(--fg-article-gap);align-items:start;padding:76px var(--fg-pad) 0;background:var(--fg-canvas)}
+.fg-article-body{display:flex;flex-direction:column;gap:76px;min-width:0}
+.fg-reading{max-width:var(--fg-reading-w);display:flex;flex-direction:column;gap:var(--fg-sec-gap)}
+@media (max-width:1199px){.fg-article{grid-template-columns:minmax(0,1fr);padding-top:40px}.fg-toc{position:static}}
+
+/* Article navigation (TOC): canvas, pad 24, 8px radius; orange mono header; 18/24 links, active grey-900 / others grey-700 */
+.fg-toc{position:sticky;top:24px;display:flex;flex-direction:column;gap:var(--fg-space-s);padding:var(--fg-space-s);background:var(--fg-canvas);border-radius:var(--fg-r-lg)}
+.fg-toc-h{font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-orange)}
+.fg-toc-links{display:flex;flex-direction:column;gap:var(--fg-gap-12)}
+.fg-toc-links a{font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-700);text-decoration:none}
+.fg-toc-links a.is-active,.fg-toc-links a[aria-current="true"]{color:var(--fg-grey-900)}
+@media (max-width:1199px){.fg-toc{position:static}}
+
+/* Section separator: mono orange label + 1px grey-300 rule, 18 gap · section title 24/30 Medium · body 18/24 grey-800 */
+.fg-sep{display:flex;flex-direction:column;gap:var(--fg-sep-gap);font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-orange)}
+.fg-sep::after{content:"";display:block;height:1px;background:var(--fg-grey-300)}
+.fg-sec-title{margin:0;font-size:var(--fg-t-blog);line-height:var(--fg-t-blog-lh);font-weight:var(--fg-t-blog-w);letter-spacing:0;color:var(--fg-grey-900)}
+.fg-body{margin:0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-800)}
+.fg-body strong{font-weight:600;color:var(--fg-grey-900)}   /* Figma emphasis run (Inter Semi Bold, #1F2022) */
+
+/* Checklist item: 24px orange-outline checkbox (4px radius, 16px check) + 18/28 text, 18 gap, 24 between items */
+.fg-checks,.fg-nums{display:flex;flex-direction:column;gap:var(--fg-list-gap);margin:0;padding:0;list-style:none}
+.fg-checks li,.fg-nums li{display:flex;gap:var(--fg-gap-18);align-items:flex-start;background:var(--fg-canvas);border-radius:var(--fg-r);font-size:var(--fg-t-article);line-height:var(--fg-t-article-lh);color:var(--fg-grey-900)}
+.fg-checks li::before{content:"";flex:none;width:var(--fg-check);height:var(--fg-check);box-sizing:border-box;border:var(--fg-bw) solid var(--fg-orange);border-radius:var(--fg-r);background:var(--fg-canvas) var(--fg-check-img) center/var(--fg-check-icon) no-repeat}
+/* Numbered requirement: 40px brown tile, 4px radius, 24px canvas numeral */
+.fg-nums{counter-reset:fgn}
+.fg-nums li{counter-increment:fgn}
+.fg-nums li::before{content:counter(fgn);flex:none;display:grid;place-items:center;width:var(--fg-num);height:var(--fg-num);border-radius:var(--fg-r);background:var(--fg-brown);color:var(--fg-canvas);font-size:var(--fg-t-num);line-height:var(--fg-t-num-lh)}
+
+/* Editorial callout: white panel, 3px orange left bar, pad 24, gap 10; mono orange label + 18/24 grey-800 copy */
+.fg-callout{display:flex;flex-direction:column;gap:10px;padding:var(--fg-callout-pad);background:#fff;border-left:var(--fg-callout-bar) solid var(--fg-orange)}
+.fg-callout .fg-callout-l{font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-orange)}
+.fg-callout p{margin:0;font-size:var(--fg-t-para);line-height:var(--fg-t-para-lh);color:var(--fg-grey-800)}
+
+/* Profile / data table: canvas, 4px radius; mono grey-700 header on a black hairline; rows min 64, 14/18 text, grey-200 rules; 8px status dot */
+.fg-dtable{display:flex;flex-direction:column;background:var(--fg-canvas);border-radius:var(--fg-r);overflow:hidden}
+.fg-dtable-h,.fg-dtable-r{display:flex;gap:var(--fg-space-s);padding:var(--fg-cell-y) var(--fg-cell-x)}
+.fg-dtable-h{border-bottom:var(--fg-bw) solid #000;font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-grey-700)}
+.fg-dtable-r{align-items:center;min-height:var(--fg-row-min);border-bottom:var(--fg-bw) solid var(--fg-grey-200);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);color:var(--fg-grey-700)}
+.fg-dtable-h>:first-child,.fg-dtable-r>:first-child{flex:none;width:var(--fg-col-key)}
+.fg-dtable-r>:first-child{display:flex;align-items:center;gap:10px;color:var(--fg-grey-900)}
+.fg-dtable-r>:first-child::before{content:"";flex:none;width:var(--fg-dot);height:var(--fg-dot);border-radius:50%;background:var(--fg-status-ok)}
+.fg-dtable-r.is-hot>:first-child::before{background:var(--fg-status-hot)}
+.fg-dtable-h>:last-child,.fg-dtable-r>:last-child{flex:1;min-width:0}
+
+/* Fact table (key / value): mono grey-700 key (170) + 14/18 grey-900 value, grey-300 rule, 14 vertical pad */
+.fg-facts{display:flex;flex-direction:column}
+.fg-fact{display:flex;gap:var(--fg-space-s);padding:var(--fg-cell-y) 0;border-bottom:var(--fg-bw) solid var(--fg-grey-300);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh)}
+.fg-fact dt{flex:none;width:var(--fg-fact-key);margin:0;font-family:var(--font-mono);text-transform:uppercase;color:var(--fg-grey-700)}
+.fg-fact dd{flex:1;min-width:0;margin:0;color:var(--fg-grey-900)}
+
+/* Media / Product UI: grey-100 frame, pad 64/18, 4px radius, soft shadow; 384px screenshot; caption (720) + mono FIG. label */
+.fg-fig{display:flex;flex-direction:column;gap:var(--fg-gap-18);margin:0}
+.fg-fig-frame{padding:var(--fg-fig-pad-y) var(--fg-fig-pad-x);background:var(--fg-grey-100);border-radius:var(--fg-r)}
+.fg-fig-frame img{display:block;width:100%;height:var(--fg-fig-h);object-fit:cover;border-radius:var(--fg-r)}
+.fg-fig figcaption{display:flex;justify-content:space-between;gap:var(--fg-gutter);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);color:var(--fg-grey-700)}
+.fg-fig figcaption span:first-child{max-width:var(--fg-fig-cap-w)}
+.fg-fig figcaption span:last-child{font-family:var(--font-mono);text-transform:uppercase;white-space:nowrap}
+
+/* Primary result: 72/72 orange numeral + mono label (200) | 1×128 grey-300 rule | 36/42 statement; 56 gap, 40 vertical pad */
+.fg-result{display:flex;align-items:center;gap:var(--fg-result-gap);padding:var(--fg-result-pad) 0}
+.fg-result-key{flex:none;width:var(--fg-result-key);display:flex;flex-direction:column;gap:10px}
+.fg-result-key b{font-weight:400;font-size:var(--fg-t-metric);line-height:var(--fg-t-metric-lh);color:var(--fg-orange)}
+.fg-result-key span{font-family:var(--font-mono);font-size:var(--fg-t-cap);line-height:var(--fg-t-cap-lh);text-transform:uppercase;color:var(--fg-grey-700)}
+.fg-result-rule{flex:none;width:1px;align-self:center;height:var(--fg-result-rule-h);background:var(--fg-grey-300)}
+.fg-result p{flex:1;min-width:0;margin:0;font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);color:var(--fg-grey-900)}
+@media (max-width:767px){.fg-result{flex-direction:column;align-items:flex-start}.fg-result-rule{width:100%;height:1px}}
+/* ===== END CASE STUDY ===== */
+
+/* ===== END FIGMA TOKENS ===== */
+</style>
+<style>
+/* ---------- page composition (Figma case-study components) ---------- */
+body .fg-case-band{padding:0}
+body .band-in{max-width:1440px;margin:0 auto;padding:60px var(--fg-pad) 54px}
+@media (max-width:1199px){body .band-in{padding-top:40px}}
+body .fg-case-hero{height:auto;min-height:var(--fg-hero-h,720px)}
+@media (max-width:1199px){body .fg-case-hero{min-height:0}}
+.fg-case-head h1{letter-spacing:-.02em}
+.fg-meta{flex-wrap:wrap;row-gap:6px}
+.fg-metrics--4{display:grid;grid-template-columns:1fr 1fr;gap:28px 30px}
+.fg-metrics--4 .fg-metric b{font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);letter-spacing:-.02em}
+@media (max-width:767px){.fg-metrics--4{grid-template-columns:1fr;gap:var(--fg-space-s)}}
+.fg-metrics--3{display:grid;grid-template-columns:1fr;gap:var(--fg-space-s)}
+.br-d{display:none}
+@media (min-width:768px){
+ .fg-metrics--3{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:flex-start;gap:24px;max-width:610px}
+ .fg-metrics--3 .fg-metric{flex:0 1 auto;min-width:0}
+ .br-d{display:inline}
+}
+.fg-metrics--3 .fg-metric b{font-size:var(--fg-t-small);line-height:var(--fg-t-small-lh);letter-spacing:-.02em;white-space:nowrap}
+/* hero visual slot: dark-green panel + Lyzr mark (swap for a licensed customer photo when one exists) */
+.fg-case-panel{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#0E5A3D 0,#0A4A32 38%,#06301F 100%)}
+.fg-case-panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:20px 20px}
+.fg-case-panel svg{position:absolute;left:50%;top:50%;width:78%;max-width:520px;height:auto;transform:translate(-50%,-50%) rotate(-6deg);opacity:.16}
+.fg-article{padding-bottom:72px}
+.fg-nums li>span,.fg-checks li>span{display:block;min-width:0}
+.fg-li-t{display:block;font-weight:500;color:var(--fg-grey-900)}
+.fg-dtable.is-3{--fg-col-key:150px}
+.fg-dtable.is-3 .fg-dtable-h>:nth-child(2),.fg-dtable.is-3 .fg-dtable-r>:nth-child(2){flex:1;min-width:0}
+.fg-dtable.is-3 .fg-dtable-r>:last-child{color:var(--fg-grey-900)}
+@media (max-width:767px){.fg-dtable.is-3 .fg-dtable-h,.fg-dtable.is-3 .fg-dtable-r{gap:12px}.fg-dtable.is-3{--fg-col-key:96px}}
+.fg-fig-frame--d{padding:32px 12px}
+.fg-fig-frame .ws-diagramscale-stage{padding:14px}.fg-fig-frame .ws-arch-flow{padding:22px 24px 26px}
+@media (max-width:767px){.fg-fig-frame--d{padding:20px 10px}}
+.fg-fig-frame .ws-diagramscale-stage,.fg-fig-frame .ws-compare-stage{max-width:none}
+body .fg-cta{min-height:0;padding:72px var(--fg-pad);background:var(--fg-blue-panel);border-radius:var(--fg-r)}
+body .fg-cta h2{max-width:26ch;margin:0 0 var(--fg-space-s);color:#fff;font-weight:400}
+body .fg-cta p{max-width:56ch;margin:0 0 var(--fg-space-48);font-size:var(--fg-t-sub);line-height:var(--fg-t-sub-lh);color:var(--fg-grey-200)}
+.cs-ctawrap{padding:0 var(--fg-pad) 60px}
+@media (max-width:767px){body .fg-cta{padding:40px 24px}}
+.cs-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:24px var(--fg-pad) 40px;border-top:1px solid var(--fg-grey-200);margin:0 var(--fg-pad);padding-left:0;padding-right:0;font-family:var(--font-mono);font-size:12px;line-height:18px;text-transform:uppercase;color:var(--fg-grey-700)}
+</style><style>
+/* ===== case-study additions (v3) ===== */
+/* hero photo */
+body .fg-case-photo{position:relative;overflow:hidden;background:#0b1f17;min-height:0}
+body .fg-case-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+body .fg-case-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,48,31,0) 55%,rgba(6,48,31,.28) 100%);pointer-events:none}
+@media (max-width:1199px){body .fg-case-photo{min-height:0;height:auto;aspect-ratio:4/3}}
+@media (max-width:767px){body .fg-case-photo{aspect-ratio:1/1}}
+body .fg-meta{column-gap:32px;row-gap:6px}
+body .fg-meta i{display:none}
+
+/* ---- rhythm between sections ---- */
+body .fg-article-body{gap:104px}
+@media (max-width:1199px){body .fg-article-body{gap:88px}}
+@media (max-width:767px){body .fg-article-body{gap:72px}}
+body .fg-article{padding-bottom:96px}
+
+/* ---- type hierarchy: label > section title > lede > item subtitle > item description ---- */
+body .fg-reading{gap:0}
+body .fg-sep{display:block;font-size:13px;line-height:18px;letter-spacing:.08em}
+body .fg-sep::after{margin-top:16px}
+body .fg-sep .cs-n{color:var(--fg-grey-700);margin-right:16px}
+body .fg-reading .fg-sec-title{margin:28px 0 0;font-size:40px;line-height:48px;font-weight:400;letter-spacing:-.02em;color:var(--fg-grey-900);max-width:26ch}
+body .fg-reading .fg-sec-title+*{margin-top:32px}
+body .fg-reading .fg-sec-title+.fg-body{margin-top:20px}
+body .fg-reading .fg-body{font-size:20px;line-height:32px;color:var(--fg-grey-700);max-width:60ch}
+body .fg-reading .fg-body+*{margin-top:40px}
+body .cs-sublabel{margin:0;font-size:13px}
+body .fg-reading .fg-body+.cs-sublabel{margin-top:44px}
+body .fg-reading .cs-sublabel+*{margin-top:24px}
+body .fg-li-t{display:block;margin-bottom:6px;font-size:21px;line-height:30px;font-weight:500;letter-spacing:-.01em;color:var(--fg-grey-900)}
+body .fg-nums li>span,body .fg-checks li>span{font-size:17px;line-height:28px;color:var(--fg-grey-700)}
+body .fg-nums,body .fg-checks{gap:32px}
+@media (max-width:1199px){body .fg-reading .fg-sec-title{font-size:34px;line-height:40px}}
+@media (max-width:767px){body .fg-reading .fg-sec-title{font-size:28px;line-height:34px;margin-top:24px;max-width:none}body .fg-reading .fg-body{font-size:18px;line-height:28px}body .fg-li-t{font-size:19px;line-height:27px}body .fg-nums,body .fg-checks{gap:28px}body .fg-reading .fg-body+*{margin-top:32px}}
+
+/* ---- The Highlights: label, rule, small title, one-line checklist ---- */
+body .fg-reading.cs-hl .fg-sec-title{margin-top:28px;font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.01em}
+body .fg-reading.cs-hl .fg-sec-title+.fg-checks{margin-top:28px}
+body .cs-hl .fg-checks{gap:24px}
+body .cs-hl .fg-checks li{gap:18px;align-items:flex-start}
+body .cs-hl .fg-checks li::before{margin-top:2px}
+body .cs-hl .fg-checks li>span{font-size:18px;line-height:28px;color:var(--fg-grey-900)}
+@media (max-width:767px){body .fg-reading.cs-hl .fg-sec-title{font-size:22px;line-height:30px}body .cs-hl .fg-checks{gap:20px}body .cs-hl .fg-checks li>span{font-size:17px}}
+
+/* ---- tables and fact lists: one text size, one rule colour ---- */
+body .fg-facts{border-top:1px solid var(--fg-grey-300)}
+body .fg-fact{padding:16px 0;font-size:16px;line-height:24px}
+body .fg-fact dt{font-size:13px;line-height:24px;letter-spacing:.04em}
+body .fg-fact dd{color:var(--fg-grey-800)}
+body .fg-dtable-r{font-size:16px;line-height:24px}
+body .fg-dtable-r>*,body .fg-dtable-h>*{overflow-wrap:break-word}
+@media (max-width:767px){body .fg-dtable-r{font-size:13px;line-height:19px;gap:10px;padding-left:10px;padding-right:10px}body .fg-dtable-h{gap:10px;padding-left:10px;padding-right:10px}body .fg-dtable.is-3 .fg-dtable-h>:first-child,body .fg-dtable.is-3 .fg-dtable-r>:first-child{width:33%}body .fg-dtable.is-3 .fg-dtable-r>:nth-child(2),body .fg-dtable.is-3 .fg-dtable-h>:nth-child(2){flex:.9 1 0;min-width:0}body .fg-dtable.is-3 .fg-dtable-r>:nth-child(3),body .fg-dtable.is-3 .fg-dtable-h>:nth-child(3){flex:1.25 1 0;min-width:0}body .fg-dtable-r>:first-child{gap:8px}}
+
+/* ---- Results strip: mobile-first (stacked rows) -> 3 columns from 768px ---- */
+body .cs-res-row{display:grid;grid-template-columns:1fr;margin-top:32px;border-top:1px solid var(--fg-grey-300);border-bottom:1px solid var(--fg-grey-300)}
+body .cs-res{display:grid;grid-template-columns:124px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:center;padding:16px 0}
+body .cs-res+.cs-res{border-top:1px solid var(--fg-grey-300)}
+body .cs-res b{grid-row:1/3;white-space:nowrap;font-weight:400;font-size:var(--card-padding-mobile);line-height:40px;letter-spacing:-.02em;color:var(--fg-orange)}
+body .cs-res .k{align-self:end;font-family:var(--font-mono);font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-grey-700)}
+body .cs-res p{margin:0;align-self:start;font-size:14px;line-height:20px;color:var(--fg-grey-800)}
+@media (min-width:768px){
+ body .cs-res-row{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+ body .cs-res{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:20px 20px 22px}
+ body .cs-res:first-child{padding-left:0}
+ body .cs-res+.cs-res{border-top:0;border-left:1px solid var(--fg-grey-300)}
+ body .cs-res b{grid-row:auto;white-space:normal}
+ body .cs-res p{margin:6px 0 0;font-size:15px;line-height:22px;align-self:auto}
+ body .cs-res .k{align-self:auto}
+}
+
+/* ---- figures: one grey frame, one white card, even padding on every side ---- */
+body .fg-fig-frame--d{padding:12px;background:#f9e5e0}
+body .fg-fig-frame .ws-diagramscale-stage{padding:12px}
+body .fg-fig-frame .ws-arch-flow{padding:16px}
+body .ws-archflow-legend{margin-top:16px;padding:20px;gap:12px 28px}
+body .ws-archflow-item{align-items:flex-start;gap:10px;font-size:14px}
+body .ws-archflow-item .b{width:20px;height:20px;font-size:10px}
+body .ws-archflow-item .t{line-height:1.4}
+body .fg-fig-frame .ws-compare-pane{padding:20px 20px 60px}
+body .fg-fig-frame .ws-compare-pane svg{margin-top:20px}
+body #s05>.fg-fig,body #s07>.fg-fig{margin-top:40px}
+body .fg-fig figcaption{margin-top:16px}
+
+.cs-chip-row{margin-top:32px}
+.cs-chip{display:inline-flex;align-items:center;padding:10px 18px;border:1px solid var(--fg-grey-300);border-radius:999px;font-family:var(--font-mono);font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-grey-900);background:#fff}
+@media (max-width:767px){.cs-chip{font-size:12px;padding:8px 14px}}
+
+/* ---- mobile-first layer: base = phone, enhancements from 768px / 1200px ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.fg-meta{flex-wrap:wrap;gap:4px 16px}
+.fg-meta i{display:none}
+.fg-toc{padding:0;gap:4px}
+.fg-toc-links{gap:0}
+.fg-toc-links a{display:block;padding:10px 0;min-height:44px}
+.ws-diagramscale-zoom{position:absolute}
+.ws-diagramscale-zoom::after{content:"";position:absolute;inset:-7px}
+body .ws-archflow-item .b{width:22px;height:22px;font-size:12px}
+.ws-compare-hint{font-size:12px}
+body .fg-reading,body .fg-article-body{min-width:0}
+@media (min-width:768px){
+ .fg-meta{flex-wrap:nowrap;gap:var(--fg-gap-12)}
+ .fg-meta i{display:block}
+ .ws-diagramscale-zoom::after{inset:-5px}
+}
+@media (min-width:1200px){
+ .fg-toc{padding:var(--fg-space-s);gap:var(--fg-space-s)}
+ .fg-toc-links{gap:var(--fg-gap-12)}
+ .fg-toc-links a{display:inline;padding:0;min-height:0}
+}
+</style><style>.ss-eq{margin:24px 0 0;padding:18px 22px;background:#F1F0EE;border-radius:4px;font:400 15px/24px "JetBrains Mono",monospace;white-space:pre-wrap;color:#1F2022}
+.ss-sub{margin:12px 0 0;padding-left:20px;list-style:disc}.fg-nums .ss-sub li{counter-increment:none!important;padding-left:0!important;display:list-item!important}.fg-nums .ss-sub li::before{content:none!important;display:none!important}.ss-sub li{margin-top:6px}.ss-sub li::marker{color:#FF3300}
+.ss-hero{display:block!important;text-align:center;padding:50px 24px 96px!important;min-height:0!important}
+.fg-case-band .fg-case-hero{margin-top:0px}
+.fg-article-body .fg-fig{margin:48px 0!important}.fg-article-body .fg-fig figcaption{margin-top:12px}
+.fg-article-body section>.fg-fig:last-child{margin-bottom:0!important}
+.fg-fig+.fg-reading>*:first-child{margin-top:0!important}
+.fg-reading .fg-dtable,.fg-reading .cs-res-row{margin-top:32px!important}.fg-reading .cs-sublabel{margin-top:40px!important;margin-bottom:0!important}
+.ss-eq{margin:24px 0!important}.ss-eq+.fg-body{margin-top:0!important}
+.fg-reading .fg-checks,.fg-reading .fg-nums{margin-bottom:0!important}
+.ss-hero__in{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.ss-hero .fg-meta{justify-content:center}.ss-hero h1{margin:24px auto 0;max-width:20ch;font-size:clamp(44px,5.5vw,80px)!important;font-weight:400!important;line-height:1.05!important;letter-spacing:-.025em;color:#fff}
+.ss-hero__d{margin:24px auto 0;max-width:56ch;font-size:20px;line-height:1.55;color:rgba(255,255,255,.8)}
+.ss-hero__b{margin-top:36px;text-decoration:none;background:#FF3300!important;color:#fff!important;border-color:#FF3300!important}
+.ss-met{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-top:72px;border-top:1px solid rgba(255,255,255,.2)}
+.ss-met>div{padding:32px 16px 0;display:flex;flex-direction:column;align-items:center;gap:10px}.ss-met>div+div{border-left:1px solid rgba(255,255,255,.2)}
+.ss-met b{font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1;letter-spacing:-.02em;color:#fff}.ss-met span{font:400 11px/16px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(255,255,255,.7)}
+.fg-toc-links{display:flex;flex-direction:column;gap:2px;border-left:1px solid #E3E1DE}.fg-toc-links a{display:block;padding:10px 0 10px 16px!important;margin-left:-1px;border-left:2px solid transparent;font-size:15px!important;line-height:1.4!important}
+.fg-toc-links a.is-active{border-left-color:#FF3300;color:#1F2022!important}.fg-toc-h{margin-bottom:16px!important}
+.fg-reading .fg-checks li span,.fg-reading .fg-nums li span{font-size:17px!important;line-height:1.6!important}.fg-checks,.fg-nums{margin-top:24px!important;display:grid;gap:16px}
+.fg-reading section,.fg-article-body>section{scroll-margin-top:110px}.fg-article-body>section+section{margin-top:72px}
+.fg-sec-title{margin-top:16px!important}.fg-body+.fg-body{margin-top:18px!important}
+@media(max-width:800px){.ss-met{grid-template-columns:1fr 1fr}.ss-met>div:nth-child(3){border-left:0}.ss-met>div:nth-child(n+3){padding-top:28px}.ss-hero{padding:80px 20px 64px!important}}
+.fg-dtable.is-2 .fg-dtable-h,.fg-dtable.is-2 .fg-dtable-r{grid-template-columns:1fr 1fr!important}.am-h3{font-size:24px!important;line-height:30px!important;font-weight:400!important;margin:40px 0 0!important;color:#1F2022}.am-ul{margin:0;padding-left:18px}.am-ul li{margin-top:8px}.am-ul li::marker{color:#FF3300}.fg-dtable-r>span{vertical-align:top}.ss-met--1{grid-template-columns:1fr!important;max-width:360px}.am-call{margin-top:32px!important}.fg-reading .fg-btn{margin-top:28px;display:inline-flex!important;width:auto!important;text-decoration:none}.fg-dtable-r{align-items:start!important}.fg-dtable-r .am-ul{font-size:16px;line-height:24px}.fg-reading>.am-h3:first-child{margin-top:0!important}.ss-hero h1{margin:24px auto 0;max-width:40ch!important;font-size:50px!important;font-weight:400!important;line-height:1.05!important;letter-spacing:-.025em;color:#fff}</style></head><body>
+
+<div class="fg-case-band"><div class="band-in">
+<section class="fg-case-hero ss-hero"><div class="ss-hero__in"><div class="fg-meta"><span>Research</span></div><h1>AgentMesh: The future of multi-agent architecture for achieving general intelligence</h1></div></section>
+</div></div>
+
+<div class="wrap"><main class="fg-article" id="top">
+<nav class="fg-toc" aria-label="Contents"><div class="fg-toc-h">Contents</div><div class="fg-toc-links"><a class="is-active" href="#am-abs">Abstract</a><a href="#am-1">1. Introduction</a><a href="#am-2">2. AgentMesh Architecture</a><a href="#am-3">3. Evaluation</a><a href="#am-4">4. Conclusion</a><a href="#am-ref">References</a></div></nav>
+<div class="fg-article-body">
+<section id="am-abs" class="fg-reading"><div class="fg-sep"><span>Abstract</span></div><h2 class="fg-sec-title">Abstract</h2><p class="fg-body">The field of artificial intelligence is rapidly evolving, with new approaches emerging for building intelligent systems. In this paper, we introduce AgentMesh, a novel multi-agent architecture that enables autonomous learning and collaboration between AI agents. Unlike traditional sequential or DAG-based approaches, AgentMesh allows individual agents to learn and evolve independently while seamlessly sharing information and capabilities. We posit that this decentralized, dynamic ecosystem of specialized and meta-agents is key to achieving general intelligence and automating complex workflows. Early results from real-world deployments show the potential of AgentMesh to enable exponential growth in organizational intelligence and capabilities. We discuss the key features of AgentMesh agents, considerations in combining specialized and meta-agents, and future implications as this architecture matures. AgentMesh represents a significant step forward in our understanding of how to build AI systems that exhibit general intelligence.</p></section>
+<section id="am-1" class="fg-reading"><div class="fg-sep"><span class="cs-n">01</span><span>Introduction</span></div><h2 class="fg-sec-title">1. Introduction</h2><p class="fg-body">The rapid advancement of large language models (LLMs) and generative AI has opened up new possibilities for intelligent systems that can understand and interact in human-like ways. However, building useful applications with LLMs often requires connecting them with other models and knowledge bases in a coherent system. Recently, agent-based approaches have emerged as a promising way to structure these systems, by imbuing models with goals, memory, tools, and the ability to interact with their environment [1].</p><p class="fg-body">Most agent frameworks to date, such as Langchain, have focused on executing agents sequentially in pipelines or directed acyclic graphs (DAGs). While useful for well-defined workflows, these rigid architectures limit the flexibility and generalization of the overall system. Agents cannot easily share knowledge, provide feedback to each other, or independently evolve their capabilities over time.</p><p class="fg-body">We introduce AgentMesh, a new agent architecture that overcomes these limitations by allowing agents to operate and learn autonomously while fluidly collaborating in a shared ecosystem. AgentMesh enables what we call the “autonomous growth of organizational intelligence”, the ability for a community of agents to exponentially increase its knowledge and problem-solving skills with minimal human oversight. We believe this is a critical capability for achieving artificial general intelligence (AGI).</p><p class="fg-body">In this paper, we describe the key principles and components of the AgentMesh architecture. We share early results and insights from deploying AgentMesh in real-world enterprise settings, where we are already seeing specialized agents evolve into multi-purpose agents and meta-agent structures. Finally, we discuss the longer-term potential of AgentMesh as the foundation for generalist AI systems that can automate complex knowledge work.</p></section>
+<section id="am-2"><div class="fg-reading"><div class="fg-sep"><span class="cs-n">02</span><span>Architecture</span></div><h2 class="fg-sec-title">2. AgentMesh Architecture</h2><p class="fg-body">The key idea behind AgentMesh is to enable AI agents that can autonomously learn and optimize for their assigned objectives, while fluidly collaborating with other agents in an information sharing ecosystem (Figure 1). There are two key aspects that differentiate AgentMesh from prior agent approaches:</p><ul class="fg-nums"><li><span><b class="fg-li-t">Autonomous agent evolution:</b>Each agent can independently learn and expand its capabilities through methods like reinforcement learning, in-context feedback, and human feedback. Agents are provided with tools for self/cross-reflection, data retrieval, and output quality control.</span></li><li><span><b class="fg-li-t">Fluid collaboration:</b>Agents can dynamically share information and capabilities with each other as needed to accomplish higher-level goals. There is no rigid structure dictating information flows. Specialized “uno” agents focused on single tasks can organically coalesce into “meta” agents optimized for multi-step workflows.</span></li></ul></div><figure class="fg-fig"><div class="fg-fig-frame"><img src="https://b3591924.assetcdn.net/2.0/3591924/wp-content/uploads/2024/08/Lyzr-Agents-to-Agent-Mesh.webp" alt="Diagram: Lyzr agents evolving into an Agent Mesh" loading="lazy" style="display:block;width:100%;height:auto"></div><figcaption><span></span><span>Fig. 01</span></figcaption></figure><div class="fg-reading"><h3 class="am-h3">2.1 Autonomous Agent Evolution</h3><p class="fg-body">In order for an agent ecosystem to exhibit open-ended growth in intelligence, the individual agents within it must be able to expand their knowledge and skills over time with minimal human intervention. To enable this, we equip each AgentMesh agent with the following key capabilities:</p><ul class="fg-checks"><li><span>Short-term and long-term memory for maintaining context across interactions</span></li><li><span>Reinforcement learning via human feedback (RLHF) and AI feedback (RLAIF) for optimizing prompts and outputs</span></li><li><span>Self and cross-agent reflection to improve output quality and catch mistakes</span></li><li><span>Retrieval augmented generation (RAG) for leveraging external knowledge</span></li><li><span>Automated meta-prompt generation to optimize context aggregation</span></li><li><span>Toxicity detection and dynamic guardrail generation to maintain output safety</span></li></ul><p class="fg-body">These features allow agents to continuously learn and adapt based on experience, without the bottleneck of manual fine-tuning or pipeline reconfiguration by human developers. Over time, individual agents can grow into multi-purpose tools optimized for their deployed environment.</p><h3 class="am-h3">2.2 Fluid Collaboration</h3><p class="fg-body">The AgentMesh architecture imposes no constraints on how information and capabilities are shared between agents. Any agent can query any other to access its knowledge or services in pursuit of a higher-level goal. This allows for the dynamic formation of “meta agents”, collections of individual agents that work together to automate multi-step workflows.</p><p class="fg-body">For example, consider a meta agent designed to automate lead outreach for a sales team. This meta agent may start out as a collection of single-purpose “uno” agents for lead research, email composition, followups, and meeting scheduling. As these agents evolve, the email agent may learn that it can use the research agent’s customer profiles to send more personalized messages. The followup agent may learn to trigger the research agent to update its knowledge based on new interactions.</p><p class="fg-body">Over time, these uno agents become deeply optimized for their collective goal in a way that would be hard to manually specify in a DAG. The result is a meta agent that can autonomously conduct the entire lead outreach process from start to finish. Similar dynamics could emerge to automate other complex functions like product development, marketing campaigns, or financial analysis.</p><p class="fg-body">By imposing no top-down restrictions on collaboration patterns, AgentMesh allows for this type of emergent behavior where the whole becomes greater than the sum of its parts. Globally useful capabilities can arise in a bottom-up fashion.</p></div></section>
+<section id="am-3" class="fg-reading"><div class="fg-sep"><span class="cs-n">03</span><span>Evaluation</span></div><h2 class="fg-sec-title">3. Evaluation</h2><p class="fg-body">We have been deploying AgentMesh with early customers and are already seeing promising results. In one case, a customer was able to automate 80% of their lead qualification process within a matter of weeks. The meta agent composed of specialized lead research, outreach, and followup agents was able to learn and optimize for the customer’s specific qualification criteria.</p><p class="fg-body">We are seeing AgentMesh quickly evolve into a unified intelligence layer that plugs into multiple business systems. Agents are able to access data from CRMs, marketing platforms, product telemetry, and more to generate insights and take actions in a unified interface. Business users are able to pose open-ended queries and delegate high-level goals rather than manually stitching together narrow AI tools.</p><p class="fg-body">While still early, these results suggest AgentMesh is enabling a new paradigm of AI that is more flexible, adaptive, and user-friendly compared to traditional pipelined approaches. As we deploy AgentMesh more broadly, we expect to see the emergence of highly capable meta agents for a wide variety of business functions.</p></section>
+<section id="am-4" class="fg-reading"><div class="fg-sep"><span class="cs-n">04</span><span>Conclusion</span></div><h2 class="fg-sec-title">4. Conclusion</h2><p class="fg-body">The AgentMesh architecture represents a significant evolution in how we build and deploy AI systems. By enabling agents that can learn autonomously and collaborate fluidly, AgentMesh provides a path to artificial general intelligence that arises in a bottom-up, decentralized fashion. Early deployments suggest this approach can lead to rapid growth in organizational intelligence and automation of complex knowledge work.</p><p class="fg-body">Much work remains to fully realize the potential of AgentMesh and address key challenges. We must develop robust methods for aligning agent incentives, facilitating seamless cross-agent communication, and ensuring the safety and controllability of emergent meta agents. The AgentMesh architecture provides a powerful framework for tackling these challenges.</p><p class="fg-body">Longer-term, we believe AgentMesh could give rise to artificial general intelligence, not in the form of a single monolithic system, but as an ecosystem of highly capable specialists that work together adaptively. This “society of mind” paradigm, inspired by the structure of human intelligence [2], could be the key to building AI systems that match the flexibility and generality of human reasoning. With the AgentMesh framework, we are excited to take the next steps down this path.</p></section>
+<section id="am-ref" class="fg-reading"><div class="fg-sep"><span>References</span></div><ol class="am-ul" style="list-style:none;padding:0;margin-top:16px"><li>[1] Ngo, Richard. “The Economy of Ideas.” 2022.</li><li>[2] Minsky, Marvin. “Society of Mind.” 1986.</li></ol></section>
+</div></main></div>
+
+<div class="cs-ctawrap"><div class="wrap"><section class="fg-cta" id="cta"><h2 class="fg-large">Got a use case in mind? Let’s make it real.</h2><p>Our team of AI experts is just a call away. Whether you’re exploring ideas or ready to build, we’ll help you bring your AI agent to life, faster.</p><a class="fg-btn fg-btn--primary" href="https://www.lyzr.ai/book-demo" style="text-decoration:none">Talk to Us</a></section></div></div>
+<footer class="wrap"><div class="cs-foot"><span>&copy; 2026 Lyzr AI, Inc.</span><span>AgentMesh</span></div></footer>
+
+
+<script>
+(function(){
+  /* TOC scrollspy */
+  var links=[].slice.call(document.querySelectorAll('.fg-toc-links a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  function spy(){var y=innerHeight*.3,cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('is-active',i===cur);if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  /* scale-to-fit for the two diagram stages (never scales up) */
+  function fitDiagramScale(scaler,stage){
+    if(!scaler||!stage)return;
+    var availW=scaler.clientWidth,naturalW=stage.offsetWidth,naturalH=stage.offsetHeight;
+    if(!availW||!naturalW)return;
+    var s=Math.min(1,availW/naturalW);
+    stage.style.transform='scale('+s+')';
+    scaler.style.height=Math.round(naturalH*s)+'px';
+  }
+  var pairs=[{scaler:document.getElementById('archScaler'),stage:document.getElementById('archStage')},{scaler:document.getElementById('cmpScaler'),stage:document.getElementById('cmpStage')}];
+  function fitAll(){pairs.forEach(function(p){if(p.scaler&&p.stage&&p.stage.parentElement===p.scaler)fitDiagramScale(p.scaler,p.stage)})}
+  fitAll();addEventListener('load',fitAll);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+  var rt=null;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fitAll,100)});
+  if(window.ResizeObserver)pairs.forEach(function(p){if(p.scaler)new ResizeObserver(function(){if(p.stage.parentElement===p.scaler)fitDiagramScale(p.scaler,p.stage)}).observe(p.scaler.parentNode)});
+
+  /* modal: the real stage node moves into the modal on open and back home on close */
+  var openModalEl=null;
+  function reparentIntoModal(btn){
+    var stage=document.getElementById(btn.getAttribute('data-modal-move-stage'));
+    var modal=document.getElementById(btn.getAttribute('data-modal-open'));
+    var mount=modal?modal.querySelector('.ws-modal-mount'):null;
+    if(!stage||!mount)return;
+    mount.appendChild(stage);
+    if(innerWidth<=767){stage.style.transform='none';stage.style.zoom='.62';mount.style.overflow='auto';return}  /* phones: readable size, scroll sideways */
+    if(btn.getAttribute('data-modal-refit')==='true'){stage.style.transform='';requestAnimationFrame(function(){fitDiagramScale(mount,stage)})}
+    else stage.style.transform='none';
+  }
+  function returnStageHome(m){
+    var stage=document.getElementById(m.getAttribute('data-return-stage')),home=document.getElementById(m.getAttribute('data-return-home'));
+    if(!stage||!home||stage.parentElement===home)return;
+    home.appendChild(stage);stage.style.zoom='';stage.style.transform='';fitDiagramScale(home,stage);
+  }
+  function openWsModal(id){var m=document.getElementById(id);if(!m)return;m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';openModalEl=m}
+  function closeWsModal(m){if(!m)return;returnStageHome(m);m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow='';openModalEl=null}
+  document.querySelectorAll('[data-modal-open]').forEach(function(btn){btn.addEventListener('click',function(){reparentIntoModal(btn);openWsModal(btn.getAttribute('data-modal-open'))})});
+  document.querySelectorAll('.ws-modal').forEach(function(m){m.querySelectorAll('[data-modal-close]').forEach(function(b){b.addEventListener('click',function(){closeWsModal(m)})})});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&openModalEl)closeWsModal(openModalEl)});
+
+  /* before/after drag-to-compare (image-reveal, --pos drives the clip) */
+  document.querySelectorAll('.ws-compare-stage').forEach(function(stage){
+    var handle=stage.querySelector('.ws-compare-handle');if(!handle)return;
+    var dragging=false;
+    function setPos(x){var r=stage.getBoundingClientRect();if(!r.width)return;var p=Math.max(0,Math.min(100,((x-r.left)/r.width)*100));stage.style.setProperty('--pos',p+'%');stage.classList.add('touched')}
+    document.addEventListener('mousemove',function(e){if(dragging)setPos(e.clientX)});
+    document.addEventListener('touchmove',function(e){if(dragging&&e.touches&&e.touches[0])setPos(e.touches[0].clientX)},{passive:true});
+    function end(){dragging=false}
+    document.addEventListener('mouseup',end);document.addEventListener('touchend',end);
+    handle.addEventListener('mousedown',function(e){dragging=true;e.preventDefault()});
+    handle.addEventListener('touchstart',function(){dragging=true},{passive:true});
+    stage.addEventListener('click',function(e){if(e.target===handle||handle.contains(e.target))return;setPos(e.clientX)});
+    handle.addEventListener('keydown',function(e){var r=stage.getBoundingClientRect(),c=parseFloat(getComputedStyle(stage).getPropertyValue('--pos'))||50;
+      if(e.key==='ArrowLeft'){setPos(r.left+r.width*Math.max(0,c-5)/100);e.preventDefault()}else if(e.key==='ArrowRight'){setPos(r.left+r.width*Math.min(100,c+5)/100);e.preventDefault()}});
+    handle.setAttribute('tabindex','0');handle.setAttribute('role','slider');handle.setAttribute('aria-label','Drag to compare before and after');
+    handle.setAttribute('aria-valuemin','0');handle.setAttribute('aria-valuemax','100');
+  });
+})();
+</script></body></html>
