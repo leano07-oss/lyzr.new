@@ -8781,6 +8781,9 @@
     .xm-sleigh { position: absolute; z-index: 60; left: 0; top: 0; width: 300px; height: 105px; pointer-events: none; will-change: transform, opacity; }
     .xm-sleigh svg, .xm-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .xm-cap { position: absolute; z-index: 61; left: 0; top: 0; width: 36px; height: 36px; pointer-events: none; will-change: transform; }
+    .xm-gift { position: fixed; z-index: 8999; pointer-events: none; width: 76px; height: 76px; left: 0; top: 0; }
+    .xm-gift img { display: block; width: 100%; height: 100%; }
+    @media (max-width: 600px) { .xm-gift { width: 54px; height: 54px; } }
     .xm-spark { position: absolute; z-index: 59; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fff6dc 0 24%, rgba(232,158,40,.95) 42%, rgba(232,158,40,0) 72%); }
     .xm-spark--x::before, .xm-spark--x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 340%; height: 1px; background: linear-gradient(90deg, transparent, rgba(236,170,60,.9), transparent); transform: translate(-50%,-50%); }
     .xm-spark--x::after { transform: translate(-50%,-50%) rotate(90deg); }
@@ -14118,6 +14121,37 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
     this.ell(sc(add(A, B), .5), u, v, w, L / 2 + r * .6, r, r2 || r, col, mat, 12, 8);
   };
   Mesh.prototype.path = function (pts, r, col, mat) { for (var i = 0; i < pts.length - 1; i++) this.limb(pts[i], pts[i + 1], r, col, mat); };
+  Mesh.prototype.box = function (C, sx, sy, sz, col, mat) { var k = hex(col), self = this;
+    [[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,-1]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[0,0,-1],[1,0,0]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]].forEach(function (f) {
+      var N = f[0], U = f[1], V = f[2], o = self.m.length, h = [sx, sy, sz], d = function (a) { return Math.abs(a[0]) * h[0] + Math.abs(a[1]) * h[1] + Math.abs(a[2]) * h[2]; };
+      var c0 = add(C, sc(N, d(N))); [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function (q) { var P = add(add(c0, sc(U, q[0] * d(U))), sc(V, q[1] * d(V)));
+        self.p.push(P[0], P[1], P[2]); self.n.push(N[0], N[1], N[2]); self.c.push(k[0], k[1], k[2]); self.m.push(mat); });
+      self.i.push(o, o + 1, o + 2, o, o + 2, o + 3, o, o + 2, o + 1, o, o + 3, o + 2); }); };
+  Mesh.prototype.cyl = function (C, rad, h, col, mat, seg) { seg = seg || 28; var k = hex(col), o = this.m.length, j, a, x, z;
+    for (j = 0; j <= seg; j++) { a = j / seg * Math.PI * 2; x = Math.cos(a); z = Math.sin(a);
+      this.p.push(C[0] + x * rad, C[1] - h, C[2] + z * rad, C[0] + x * rad, C[1] + h, C[2] + z * rad); this.n.push(x, 0, z, x, 0, z); this.c.push(k[0], k[1], k[2], k[0], k[1], k[2]); this.m.push(mat, mat); }
+    for (j = 0; j < seg; j++) { var b = o + j * 2; this.i.push(b, b + 1, b + 2, b + 1, b + 3, b + 2); }
+    var t = this.m.length; this.p.push(C[0], C[1] + h, C[2]); this.n.push(0, 1, 0); this.c.push(k[0], k[1], k[2]); this.m.push(mat);
+    for (j = 0; j <= seg; j++) { a = j / seg * Math.PI * 2; this.p.push(C[0] + Math.cos(a) * rad, C[1] + h, C[2] + Math.sin(a) * rad); this.n.push(0, 1, 0); this.c.push(k[0], k[1], k[2]); this.m.push(mat); }
+    for (j = 0; j < seg; j++) this.i.push(t, t + 1 + j, t + 2 + j); };
+  /* seven gift shapes, all standing on the same floor (y = -.42) so they line up when shown in a row */
+  function bow(m, y, rib, s) { s = s || 1;
+    m.ell([-.15 * s, y + .08 * s, 0], nrm([1, .55, 0]), nrm([-.55, 1, 0]), [0, 0, 1], .2 * s, .09 * s, .07 * s, rib, 4, 14, 8);
+    m.ell([.15 * s, y + .08 * s, 0], nrm([1, -.55, 0]), nrm([.55, 1, 0]), [0, 0, 1], .2 * s, .09 * s, .07 * s, rib, 4, 14, 8);
+    m.blob([0, y + .05 * s, 0], [.07 * s, .07 * s, .07 * s], rib, 4, 10); }
+  function wrapBox(m, w, h, d, col, rib, by) { var cy = -.42 + h + (by || 0);
+    m.box([0, cy, 0], w, h, d, col, 4); m.box([0, cy, 0], .07, h + .006, d + .006, rib, 4); m.box([0, cy, 0], w + .006, h + .006, .07, rib, 4); return cy + h; }
+  function giftMesh(kind, col, rib) { var m = new Mesh(), top;
+    if (kind === 'tall') { top = wrapBox(m, .32, .62, .32, col, rib); bow(m, top, rib, .8); }
+    else if (kind === 'flat') { top = wrapBox(m, .62, .2, .44, col, rib); bow(m, top, rib, .9); }
+    else if (kind === 'round') { m.cyl([0, -.12, 0], .42, .3, col, 4); m.cyl([0, .2, 0], .45, .05, col, 4);
+      m.box([0, -.07, 0], .06, .36, .455, rib, 4); m.box([0, -.07, 0], .455, .36, .06, rib, 4); bow(m, .25, rib, .9); }
+    else if (kind === 'stripe') { top = wrapBox(m, .4, .4, .4, col, col);
+      [-.26, -.1, .06, .22].forEach(function (y) { m.box([0, y, 0], .406, .045, .406, rib, 4); }); bow(m, top, rib, .85); }
+    else if (kind === 'stack') { var t1 = wrapBox(m, .46, .26, .46, col, rib); top = wrapBox(m, .28, .22, .28, rib, col, .52); bow(m, top, col, .7); }
+    else if (kind === 'small') { top = wrapBox(m, .3, .3, .3, col, rib); bow(m, top, rib, .75); }
+    else { top = wrapBox(m, .5, .42, .5, col, rib); bow(m, top, rib); }
+    return m; }
   function rot2(x, y, a) { return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]; }
 
   /* scene --------------------------------------------------------------- */
@@ -14194,8 +14228,6 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
     m.blob([-2.1, 3.62 + sb + flop * 1.5, .05], [.14, .14, .14], C.fur, 1, 10);
     }
     /* arms: near arm waves, far arm holds the reins */
-    var sh = [-1.15, 2.55 + sb, .55], el = [-.9, 3.05 + sb, .75], hand = [-.75 + wave * .3, 3.6 + sb, .78];
-    m.limb(sh, el, .16, C.red, 0); m.limb(el, hand, .14, C.red, 0); m.blob(sub(hand, [0, .02, 0]), [.13, .1, .09], C.fur, 1, 8); m.blob(add(hand, [0, .14, 0]), [.13, .15, .12], C.ink, 3, 10);
     var sh2 = [-1.2, 2.5 + sb, -.5], h2 = [-.2, 2.05 + sb + b, -.3];
     m.limb(sh2, h2, .15, C.redD, 0); m.blob(h2, [.12, .12, .12], C.ink, 3, 8);
     /* reindeer + reins */
@@ -14204,6 +14236,21 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
     m.path([d1.chest, add(d1.chest, [1.6, .1, 0]), d2.chest], .022, '#4A2A14', 3);
     return m;
   }
+  /* Santa's throwing arm is drawn live each frame: wave, wind-up, release, follow-through */
+  var THR = .62;
+  function mix3(a, b, f) { return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  function armMesh(t, th, hold) { var m = new Mesh(), sb = Math.sin(t / .42 * Math.PI * 2) * .063, w = Math.sin(t / CYC * Math.PI * 2) * .45;
+    var P = [[[-.9, 3.05, .75], [-.75 + w * .3, 3.6, .78]], [[-1.3, 3.0, .85], [-1.72, 3.42, .9]], [[-.72, 3.05, .85], [-.22, 3.4, .95]], [[-.78, 2.72, .8], [-.32, 2.8, .9]]];
+    var K = [0, .42, .56, .72, 1], Q = [0, 1, 2, 3, 0], el = P[0][0], hd = P[0][1];
+    if (th >= 0 && th < 1) { var s = 0; while (th > K[s + 1]) s++; var f = (th - K[s]) / (K[s + 1] - K[s]); f = s === 1 ? f * f : f * f * (3 - 2 * f);
+      el = mix3(P[Q[s]][0], P[Q[s + 1]][0], f); hd = mix3(P[Q[s]][1], P[Q[s + 1]][1], f); }
+    var o = [0, sb, 0], sh = [-1.15, 2.55 + sb, .55]; el = add(el, o); hd = add(hd, o);
+    m.limb(sh, el, .16, C.red, 0); m.limb(el, hd, .14, C.red, 0); m.blob(sub(hd, [0, .02, 0]), [.13, .1, .09], C.fur, 1, 8); m.blob(add(hd, [0, .14, 0]), [.13, .15, .12], C.ink, 3, 10);
+    var c = add(hd, [0, .3, 0]);
+    if (hold && th >= 0 && th < .56) {
+      if (hold === 'cap') { m.ell(c, [1, 0, 0], [0, 1, 0], [0, 0, 1], .2, .07, .2, C.fur, 1, 12, 6); m.path([add(c, [0, .04, 0]), add(c, [-.06, .22, 0]), add(c, [-.2, .3, 0])], .13, C.red, 0); m.blob(add(c, [-.24, .27, 0]), [.07, .07, .07], C.fur, 1, 8); }
+      else { m.box(c, .16, .14, .16, hold.col, 4); m.box(c, .03, .145, .165, hold.rib, 4); m.box(c, .165, .145, .03, hold.rib, 4); } }
+    return { m: m, hd: c }; }
   /* every motion repeats every CYC seconds, so a loop of FR frames is built once and replayed */
   var CYC = .84, FR = 28, pre = [[], []];
   function meshAt(k, h) { var c = pre[h ? 1 : 0]; if (!c[k]) { var m = build(k / FR * CYC, h);
@@ -14223,16 +14270,50 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
         ['p', 'n', 'c', 'm'].forEach(function (q) { o[q] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, o[q]); gl.bufferData(gl.ARRAY_BUFFER, m[q], gl.STATIC_DRAW); });
         o.i = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, o.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.i, gl.STATIC_DRAW); g[k] = o; } return g[k]; }
     gl.uniformMatrix4fv(uMvp, false, P); gl.uniform3fv(uEye, eye);
-    return { draw: function (t, noHat) {
+    return { draw: function (t, noHat, arm) {
       var g = frame(Math.floor((t % CYC) / CYC * FR) % FR, !!noHat);
       [['p', 3], ['n', 3], ['c', 3], ['m', 1]].forEach(function (k) { gl.bindBuffer(gl.ARRAY_BUFFER, g[k[0]]); gl.enableVertexAttribArray(loc[k[0]]); gl.vertexAttribPointer(loc[k[0]], k[1], gl.FLOAT, false, 0, 0); });
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.i);
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawElements(gl.TRIANGLES, g.cnt, gl.UNSIGNED_SHORT, 0);
-    } };
+      if (arm) { var am = arm.m; [['p', 3], ['n', 3], ['c', 3], ['m', 1]].forEach(function (k) { gl.bindBuffer(gl.ARRAY_BUFFER, buf[k[0]]); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(am[k[0]]), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(loc[k[0]], k[1], gl.FLOAT, false, 0, 0); });
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(am.i), gl.DYNAMIC_DRAW); gl.drawElements(gl.TRIANGLES, am.i.length, gl.UNSIGNED_SHORT, 0); }
+    }, project: function (q) { var v = [0, 0, 0, 0]; for (var j = 0; j < 4; j++) v[j] = P[j] * q[0] + P[4 + j] * q[1] + P[8 + j] * q[2] + P[12 + j]; return [v[0] / v[3] * .5 + .5, .5 - v[1] / v[3] * .5]; } };
   }
   window.LyzrSleigh3D = {
     ok: !!(function () { try { return document.createElement('canvas').getContext('webgl'); } catch (e) { return null; } })(),
+    /* a still frame of one wrapped gift, as an image */
+    gift: function (px, kind, col, rib, yaw) {
+      var cv = document.createElement('canvas'); cv.width = cv.height = px;
+      var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true, preserveDrawingBuffer: true }); if (!gl) return null;
+      function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr); gl.enable(gl.DEPTH_TEST);
+      var m = giftMesh(kind, col, rib), y = yaw || .6, eye = [Math.sin(y) * 3.6, 2.2, Math.cos(y) * 3.6];
+      [['p', 3], ['n', 3], ['c', 3], ['m', 1]].forEach(function (k) { var b = gl.createBuffer(), l = gl.getAttribLocation(pr, k[0]); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m[k[0]]), gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k[1], gl.FLOAT, false, 0, 0); });
+      var bi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(m.i), gl.STATIC_DRAW);
+      gl.viewport(0, 0, px, px); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(gl.getUniformLocation(pr, 'mvp'), false, mul(persp(.5, 1, .5, 30), look(eye, [0, .14, 0], [0, 1, 0]))); gl.uniform3fv(gl.getUniformLocation(pr, 'eye'), eye);
+      gl.drawElements(gl.TRIANGLES, m.i.length, gl.UNSIGNED_SHORT, 0); var u = cv.toDataURL('image/png'); var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return u; },
+    /* a gift seen from 12 angles in one strip, so a thrown gift can tumble in 3D */
+    giftSprite: function (px, kind, col, rib, n) {
+      var cv = document.createElement('canvas'); cv.width = cv.height = px;
+      var gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: true, preserveDrawingBuffer: true }); if (!gl) return null;
+      function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr); gl.enable(gl.DEPTH_TEST);
+      var m = giftMesh(kind, col, rib);
+      [['p', 3], ['n', 3], ['c', 3], ['m', 1]].forEach(function (k) { var b = gl.createBuffer(), l = gl.getAttribLocation(pr, k[0]); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(m[k[0]]), gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k[1], gl.FLOAT, false, 0, 0); });
+      var bi = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(m.i), gl.STATIC_DRAW);
+      var out = document.createElement('canvas'); out.width = px * n; out.height = px; var x2 = out.getContext('2d'), uM = gl.getUniformLocation(pr, 'mvp'), uE = gl.getUniformLocation(pr, 'eye');
+      gl.viewport(0, 0, px, px);
+      for (var i = 0; i < n; i++) { var y = i / n * Math.PI * 2, eye = [Math.sin(y) * 3.7, 2.1 + Math.sin(y * 2) * .9, Math.cos(y) * 3.7];
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix4fv(uM, false, mul(persp(.5, 1, .5, 30), look(eye, [0, .1, 0], [0, 1, 0]))); gl.uniform3fv(uE, eye);
+        gl.drawElements(gl.TRIANGLES, m.i.length, gl.UNSIGNED_SHORT, 0); x2.drawImage(cv, i * px, 0); }
+      var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return out.toDataURL('image/png'); },
     /* build the frame loop ahead of the ride, a few frames per idle slice, so the ride itself never stalls */
     warm: function (both) { var k = 0, n = FR * (both ? 2 : 1), idle = window.requestIdleCallback || function (f) { return setTimeout(f, 16); };
       (function step() { var e = performance.now(); while (k < n && performance.now() - e < 8) { meshAt(k % FR, k >= FR); k++; } if (k < n) idle(step); })(); },
@@ -14241,7 +14322,13 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
       cv.width = Math.round(r0.width * dpr); cv.height = Math.round(r0.height * dpr); cv.style.cssText = 'display:block;width:100%;height:100%';
       el.innerHTML = ''; el.appendChild(cv); var r = Renderer(cv); if (!r) return false;
       var t0 = performance.now();
-      (function loop(t) { if (!el.isConnected) return; r.draw((t - t0) / 1000, el.dataset.nohat); requestAnimationFrame(loop); })(t0);
+      var st = null; el.throwIt = function (hold, cb) { st = { t0: performance.now(), hold: hold, cb: cb, done: false }; };
+      (function loop(t) { if (!el.isConnected) return; var s = (t - t0) / 1000, th = -1, hold = null, cur = st;
+        if (cur) { th = (t - cur.t0) / 1000 / THR; hold = cur.hold; }
+        var arm = armMesh(s, th, hold); r.draw(s, el.dataset.nohat, arm);
+        if (cur && !cur.done && th >= .56) { cur.done = true; var pp = r.project(arm.hd); if (cur.cb) cur.cb(pp[0] * el.clientWidth, pp[1] * el.clientHeight); }
+        if (cur && th >= 1 && st === cur) st = null;
+        requestAnimationFrame(loop); })(t0);
       return true;
     }
   };
@@ -14334,21 +14421,39 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
         var trail = setInterval(function () { var p = (a.currentTime || 0) / dur; if (p >= 1) return; var q = at(p);
           spark(q.x + W * (is3d ? .3 : .08), q.y + H * .78); if (Math.random() < .4) spark(q.x + W * (is3d ? .45 : .4), q.y + H * .9); }, 60);
         a.onfinish = function () { clearInterval(trail); sl.remove(); };
-        setTimeout(function () {
-          var q = at(popAt), hx = q.x + W * (is3d ? .44 : 100 / 430), hy = q.y + H * (is3d ? .2 : 14 / 150);
-          sl.dataset.nohat = 1; dust(hx, hy, 18);
-          if (!is3d) sl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'forwards' });
+        /* Santa throws the gifts: the arm winds up and lets go, and each gift keeps the sleigh's speed, then falls under gravity and air drag, tumbling in 3D */
+        var GF = [['cube', '#C8200C', '#E1A93A', .6], ['tall', '#1E6B42', '#F4F6F8', -.4], ['round', '#E1A93A', '#C8200C', .3], ['stack', '#003F7B', '#FF5A1F', .7],
+            ['stripe', '#F4F6F8', '#C8200C', -.6], ['flat', '#FF5A1F', '#003F7B', .5], ['small', '#8E1206', '#F4F6F8', -.3]];
+        var spr = [], THR_MS = 347;
+        if (is3d && LyzrSleigh3D.giftSprite) GF.forEach(function (g, k) { setTimeout(function () { spr[k] = LyzrSleigh3D.giftSprite(112, g[0], g[1], g[2], 12); }, 60 + k * 90); });
+        function vel(p) { var p0 = Math.max(0, p - .005), p1 = Math.min(1, p + .005), A = at(p0), B = at(p1), dt = (p1 - p0) * dur / 1000; return [(B.x - A.x) / dt, (B.y - A.y) / dt]; }
+        function launch(k, x, y, p) { var d = document.createElement('div'), n = 12; d.className = 'xm-gift'; document.body.appendChild(d); var s = d.offsetWidth;
+          if (spr[k]) { d.style.background = 'url("' + spr[k] + '") 0 0 / ' + (n * 100) + '% 100% no-repeat';
+            d.animate([{ backgroundPositionX: '0%' }, { backgroundPositionX: (n / (n - 1) * 100) + '%' }], { duration: 560 + Math.random() * 280, iterations: Infinity, direction: Math.random() < .5 ? 'normal' : 'reverse', easing: 'steps(' + n + ', end)' }); }
+          else { var u = window.LyzrSleigh3D && LyzrSleigh3D.gift && LyzrSleigh3D.gift(128, GF[k][0], GF[k][1], GF[k][2], GF[k][3]); if (u) d.innerHTML = '<img src="' + u + '" alt="">'; }
+          var v = vel(p), vx = v[0] * .9 + (Math.random() - .5) * 80, vy = v[1] * .45 - (110 + Math.random() * 70), g = 1200, kd = .9, T = 1.6, kf2 = [], r0 = (Math.random() - .5) * 50;
+          for (var i = 0; i <= 24; i++) { var t = i / 24 * T, e = (1 - Math.exp(-kd * t)) / kd, f = i / 24;
+            kf2.push({ transform: 'translate(' + (x - s / 2 + vx * e) + 'px,' + (y - s / 2 + (vy - g / kd) * e + g * t / kd) + 'px) rotate(' + (r0 * f) + 'deg) scale(' + (.45 + Math.min(1, f * 6) * .55 - f * .2) + ')', opacity: f < .04 ? f / .04 : f > .7 ? Math.max(0, 1 - (f - .7) / .3) : 1 }); }
+          d.animate(kf2, { duration: T * 1000, easing: 'linear', fill: 'forwards' }).onfinish = function () { d.remove(); }; }
+        function now() { return Math.min(1, (a.currentTime || 0) / dur); }
+        GF.forEach(function (g, k) { var p = .14 + k * .085;
+          if (is3d && sl.throwIt) setTimeout(function () { sl.throwIt({ col: g[1], rib: g[2] }, function (ex, ey) { var q = at(now()); launch(k, q.x + ex, q.y - scrollY + ey, now()); }); }, Math.max(0, dur * p - THR_MS));
+          else setTimeout(function () { var q = at(p); launch(k, q.x + W * .5, q.y - scrollY + H * .1, p); }, dur * p); });
+        function capFly(hx, hy) {
+          dust(hx, hy, 6);
           var b = capBox(), c = document.createElement('div'); c.className = 'xm-cap'; c.innerHTML = snap ? '<img src="' + snap + '" alt="" style="display:block;width:100%;height:100%">' : CAP; c.style.width = c.style.height = b.w + 'px'; document.body.appendChild(c);
           var sx0 = hx - b.w / 2, sy0 = hy - b.w * .5, tx = b.x, ty = b.y + scrollY, mx = (sx0 + tx) / 2, my = Math.min(sy0, ty) - 140;
           var f = c.animate([
-            { transform: 'translate(' + sx0 + 'px,' + sy0 + 'px) scale(.4) rotate(0deg)', opacity: 0 },
-            { transform: 'translate(' + sx0 + 'px,' + (sy0 - 10) + 'px) scale(1.5) rotate(-10deg)', opacity: 1, offset: .18 },
-            { transform: 'translate(' + mx + 'px,' + my + 'px) scale(1.25) rotate(-200deg)', offset: .6 },
+            { transform: 'translate(' + sx0 + 'px,' + sy0 + 'px) scale(.45) rotate(0deg)', opacity: 1 },
+            { transform: 'translate(' + sx0 + 'px,' + (sy0 - 10) + 'px) scale(.75) rotate(-40deg)', opacity: 1, offset: .18 },
+            { transform: 'translate(' + mx + 'px,' + my + 'px) scale(1.1) rotate(-220deg)', offset: .6 },
             { transform: 'translate(' + tx + 'px,' + (ty - 8) + 'px) scale(1.05) rotate(-360deg)', offset: .88 },
             { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(1) rotate(-368deg)', opacity: 1 }
           ], { duration: 1700, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
           f.onfinish = function () { c.remove(); seat(); };
-        }, dur * popAt);
+        }
+        if (is3d && sl.throwIt) setTimeout(function () { sl.throwIt('cap', function (ex, ey) { var q = at(now()); capFly(q.x + ex, q.y + ey); }); }, Math.max(0, dur * popAt - THR_MS));
+        else setTimeout(function () { var q = at(popAt); capFly(q.x + W * 100 / 430, q.y + H * 14 / 150); }, dur * popAt);
       }
       function start() { if (reduce || scrollY > hero.offsetHeight * .6) { seat(); return; } if (window.LyzrSleigh3D && LyzrSleigh3D.ok) LyzrSleigh3D.warm(true); setTimeout(ride, 900); }
       if (document.readyState === 'complete') start(); else addEventListener('load', start);
