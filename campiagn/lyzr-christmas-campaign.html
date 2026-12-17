@@ -607,6 +607,35 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
 .modal .note{text-align:center}
 .burst8{position:absolute;left:50%;top:44px;width:7px;height:7px;margin:-3.5px;border-radius:50%;z-index:3;pointer-events:none;animation:sp8 1s ease-out forwards}
 @media(prefers-reduced-motion:reduce){.msnow,.mbadge .ms{animation:none}}
+
+.bar8.pop9{animation:pop9 .55s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop9{0%{scale:.92}60%{scale:1.04}100%{scale:1}}
+
+/* ---- tabs live in the header ---- */
+.nav .switch{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);margin:0!important;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s;background:rgba(40,5,12,.72)!important;z-index:2}
+.nav.tabs8 .switch{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%)}
+.nav .switch button{height:36px;line-height:36px}
+.yhead{padding-bottom:24px!important}
+@media(max-width:760px){.nav .switch{top:calc(100% + 2px);transform:translate(-50%,0) scale(.96)}.nav.tabs8 .switch{transform:translate(-50%,0)}.nav .switch button{padding:0 12px;font-size:12.5px;height:32px;line-height:32px}}
+
+/* ---- cart bar: full width, transparent, sticky bottom, eases in and out ---- */
+#bar8.bar8{left:0!important;right:0!important;bottom:0!important;width:auto!important;border-radius:0!important;justify-content:space-between!important;padding:14px clamp(24px,6vw,96px) calc(14px + env(safe-area-inset-bottom))!important;background:linear-gradient(180deg,rgba(20,4,9,.28),rgba(20,4,9,.62))!important;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:0!important;border-top:1px solid rgba(255,236,226,.14)!important;transform:translateY(105%)!important;opacity:1!important;visibility:hidden;transition:transform .6s cubic-bezier(.65,0,.35,1),visibility .6s!important;animation:none!important}
+#bar8.bar8.on{transform:translateY(0)!important;visibility:visible}
+#bar8.bar8.on.hid8{transform:translateY(105%)!important}
+#bar8.bar8.pop9{animation:none!important}
+#bar8.bar8 .c8{font-size:15px!important;color:#fff}
+#bar8.bar8 .btn{height:46px!important;padding:0 24px!important;border-radius:4px!important;background:#1F2022!important;color:#fff!important}
+#bar8.bar8 .btn:hover{background:#000!important}
+
+/* ---- added-to-cart: shiny text only ---- */
+#nt8.nt8{width:auto!important;padding:0!important;background:none!important;border:0!important;gap:0!important;top:84px!important;right:clamp(24px,6vw,96px)!important;transform:translateY(-6px)!important;pointer-events:none}
+#nt8.nt8.on{transform:none!important}
+#nt8 .ok8,#nt8 small,#nt8 button{display:none!important}
+#nt8 .tx{display:block}
+#nt8 b{display:inline-block;font:500 16px/1.2 var(--sans);letter-spacing:.01em;background:linear-gradient(100deg,#F2C46D 0%,#F2C46D 35%,#FFFFFF 50%,#F2C46D 65%,#F2C46D 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine9 1.6s linear infinite}
+@keyframes shine9{from{background-position:120% 0}to{background-position:-120% 0}}
+@media(max-width:760px){#nt8.nt8{top:auto!important;bottom:96px!important;left:0!important;right:0!important;text-align:center}}
+@media(prefers-reduced-motion:reduce){#nt8 b{animation:none}}
 @media(prefers-reduced-motion:reduce){.lock,.hero h1 .w,.hero .sub,#qi,#qi .opt{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}.hero h1::after{display:none}.rv8{opacity:1;transform:none}}
 @media(max-width:760px){.hero .wrap{padding:120px 20px 64px}.yhead{padding:120px 20px 28px}.rows{row-gap:36px}.end{padding:140px 0 120px}}
 </style>
@@ -928,7 +957,7 @@ new ResizeObserver(drawGar).observe(gar);
  if(!RM){document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.gift');document.querySelectorAll('.gift.tilt').forEach(x=>{if(x!==g){x.classList.remove('tilt');x.style.transform=''}});if(!g||!g.classList.contains('in'))return;const r=g.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;g.classList.add('tilt');g.style.transform=`perspective(1000px) rotateX(${(-py*3).toFixed(2)}deg) rotateY(${(px*4).toFixed(2)}deg) translateY(-3px)`},{passive:true})}
  const cartB=document.getElementById('cartbtn'),nt=document.getElementById('nt8'),ntT=document.getElementById('nt8t');let ntH=0;
  document.getElementById('nt8b').addEventListener('click',()=>{nt.classList.remove('on');cartB.click()});
- const notify=title=>{ntT.textContent=title;nt.classList.add('on');clearTimeout(ntH);ntH=setTimeout(()=>nt.classList.remove('on'),4200)};
+ const notify=title=>{ntT.textContent=title;nt.classList.add('on');clearTimeout(ntH);ntH=setTimeout(()=>nt.classList.remove('on'),2600)};
  const land=()=>{cartB.classList.remove('shake8','bump','jump');void cartB.offsetWidth;cartB.classList.add('shake8');const i=cartB.querySelector('i');i.classList.remove('pulse8');void i.offsetWidth;i.classList.add('pulse8')};
  document.addEventListener('click',e=>{const a=e.target.closest('.addw');if(!a)return;requestAnimationFrame(()=>{if(a.getAttribute('aria-pressed')!=='true')return;const card=a.closest('.gift'),title=card?card.querySelector('h4').textContent:'';
   if(RM){land();notify(title);return}
@@ -991,7 +1020,7 @@ new ResizeObserver(drawGar).observe(gar);
 /* header fade on scroll, cart bar that follows you */
 (function(){const nav=document.querySelector('.nav'),bar=document.getElementById('bar8'),bn=document.getElementById('bar8n'),cc=document.getElementById('cc'),year=document.getElementById('year'),end=document.getElementById('end'),scrim=document.getElementById('scrim');
  document.getElementById('bar8b').addEventListener('click',()=>document.getElementById('cartbtn').click());
- const upd=()=>{nav.classList.toggle('sc',scrollY>60);const n=+cc.textContent||0;bn.textContent=n;const yr=year.getBoundingClientRect(),er=end.getBoundingClientRect();const show=n>0&&yr.top<innerHeight*.6&&er.top>innerHeight*.55&&!scrim.classList.contains('on')&&!document.body.classList.contains('locked');bar.classList.toggle('on',show)};
+ let lastN=0;const upd=()=>{nav.classList.toggle('sc',scrollY>60);const n=+cc.textContent||0;bn.textContent=n;if(n>lastN){bar.classList.remove('hid8');bar.classList.remove('pop9');void bar.offsetWidth;bar.classList.add('pop9')}lastN=n;const yr=year.getBoundingClientRect(),er=end.getBoundingClientRect();const show=n>0&&yr.top<innerHeight*.6&&er.top>innerHeight*.55&&!scrim.classList.contains('on')&&!document.body.classList.contains('locked');bar.classList.toggle('on',show)};
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);new MutationObserver(upd).observe(cc,{childList:true,characterData:true,subtree:true});new MutationObserver(upd).observe(scrim,{attributes:true});upd();
 })();
 </script>
@@ -1023,6 +1052,14 @@ new ResizeObserver(drawGar).observe(gar);
  addEventListener('scroll',tick,{passive:true});
  const mbody=document.getElementById('mbody'),modal=document.querySelector('.modal');
  new MutationObserver(()=>{if(!/nice list/i.test(mbody.textContent)||modal.dataset.b8)return;modal.dataset.b8=1;const cs=['#C8102E','#F2C46D','#1E7B45'];for(let i=0;i<22;i++){const p=document.createElement('i');p.className='burst8';const a=i/22*6.283,d=50+Math.random()*60;p.style.background=cs[i%3];p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');modal.appendChild(p);setTimeout(()=>p.remove(),1100)}}).observe(mbody,{childList:true});
+})();
+</script>
+<script>
+/* move the tabs into the header and show them while the timeline is on screen */
+(function(){const nav=document.querySelector('.nav'),sw=document.querySelector('.year>.switch')||document.querySelector('.yhead .switch'),year=document.getElementById('year');if(!nav||!sw)return;
+ nav.insertBefore(sw,nav.querySelector('.cartbtn'));sw.classList.remove('hid8');
+ const vis=()=>{const r=year.getBoundingClientRect(),on=!document.body.classList.contains('locked')&&r.top<innerHeight*.55&&r.bottom>innerHeight*.35;nav.classList.toggle('tabs8',on)};
+ addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});vis();
 })();
 </script>
 <script>(function(){const ok=()=>document.documentElement.classList.add('icons');if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"','redeem').then(f=>{f&&f.length?ok():setTimeout(ok,2500)}).catch(()=>setTimeout(ok,2500));setTimeout(ok,4000)}else ok()})();</script>
