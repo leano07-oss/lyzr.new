@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/material-symbols@0.51.0/outlined.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/figtree@5.3.1/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.1/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.1/700.css">
 <style>
 :root{
 color-scheme:dark;
@@ -135,7 +135,7 @@ main,footer,.nav,.dock{position:relative;z-index:2}
 .ico .ms{font-size:24px}
 .gift h4{margin:0;font:400 21px/1.3 var(--sans);letter-spacing:-.015em;color:#fff}
 .santa{margin-top:18px;padding:16px 18px;border-radius:4px;background:rgba(255,240,230,.05);border-left:2px solid var(--gold)}
-.santa .lbl{display:flex;align-items:center;gap:7px;color:var(--gold);font:400 11px/16px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.santa .lbl{display:flex;align-items:center;gap:7px;font:400 13px/16px var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .santa .lbl .ms{font-size:17px}
 .santa p{margin-top:8px;font-size:16px;line-height:1.65;color:#F6E6E3}
 .foot{display:flex;justify-content:flex-end;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
@@ -643,6 +643,8 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
 .switch button.bl9{animation:bl9 .55s ease-in-out 4}
 @keyframes bl9{0%,100%{transform:none;background:transparent;color:var(--sub)}25%{transform:rotate(-4deg) scale(1.06)}50%{background:var(--gold);color:#1A1205;transform:rotate(4deg) scale(1.08)}75%{transform:rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.addw.jg9,.switch button.bl9{animation:none}}
+.santa .lbl{font-weight:700}
+.ms8 .m{font-size:15px;letter-spacing:.12em}
 @media(prefers-reduced-motion:reduce){.lock,.hero h1 .w,.hero .sub,#qi,#qi .opt{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}.hero h1::after{display:none}.rv8{opacity:1;transform:none}}
 @media(max-width:760px){.hero .wrap{padding:120px 20px 64px}.yhead{padding:120px 20px 28px}.rows{row-gap:36px}.end{padding:140px 0 120px}}
 </style>
@@ -890,12 +892,12 @@ const draw=()=>{
  if(!cart.size){mbody.innerHTML=`<h2 id="mh">Please add something to the cart.</h2><p class="sub">Add an AI agent from the trail and the elves get to work.</p>`;return}
  const items=[...cart].map(i=>U[i]),n=items.length;
  mbody.innerHTML=`<h2 id="mh">Get AI Agents for your process</h2>
- <p class="sub">Built in 72 hrs, for 0$ by Lyzr</p>
+ <p class="sub">Built in 72 hrs, for free by Lyzr</p>
  ${prefilled?'<p class="cap">Santa filled your cart with his top picks. Take any back out.</p>':''}
  <div class="order">${items.map(x=>`<div class="oi">${ico(x,'c')}<div class="oit"><b>${x.t} agent</b><span>${x.ag.join(' · ')}</span></div><button class="rm" type="button" data-r="${x.i}" aria-label="Remove ${x.t} agent"><span class="ms">close</span></button></div>`).join('')}</div>
  <form id="cf" novalidate>
  <label><span class="vh">Work Email</span><input id="fe" type="email" autocomplete="email" placeholder="Enter your work email" required><span class="err" id="ee"></span></label>
- <button class="btn o" type="submit">Send your List to Santa</button></form>`;
+ <button class="btn o" type="submit">Send your list to Santa</button></form>`;
  document.getElementById('cf').addEventListener('submit',submit)};
 const FREE=/@(gmail|yahoo|hotmail|outlook|icloud|aol|proton|live|msn)\./i;
 const submit=e=>{e.preventDefault();
