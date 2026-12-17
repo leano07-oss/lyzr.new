@@ -1113,8 +1113,12 @@ new ResizeObserver(drawGar).observe(gar);
  const fade=(v,s)=>{const g=ac.master.gain,n=ac.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+s)};
  const play=()=>{if(muted||document.hidden)return;if(!ac)build();ac.resume();fade(VOL,1.6)};
  const stop=()=>{if(!ac)return;fade(0,.5)};
- const first=()=>{play();['pointerdown','keydown','wheel','touchstart'].forEach(t=>removeEventListener(t,first))};
- ['pointerdown','keydown','wheel','touchstart'].forEach(t=>addEventListener(t,first,{passive:true}));
+ const EVS=['pointerdown','keydown','wheel','touchstart','touchend','click'];
+ const first=()=>{play();if(ac&&ac.state==='running')EVS.forEach(t=>removeEventListener(t,first,true))};
+ EVS.forEach(t=>addEventListener(t,first,{passive:true,capture:true}));
+ /* try to start right after load; browsers that allow autoplay will play, others wait for the first interaction */
+ const auto=()=>{play();if(ac)ac.onstatechange=()=>{if(ac.state==='running')EVS.forEach(t=>removeEventListener(t,first,true))}};
+ document.readyState==='complete'?auto():addEventListener('load',auto,{once:true});
  b.addEventListener('click',e=>{e.stopPropagation();muted=!muted;try{localStorage.setItem('lyzrXmasMute',muted?'1':'0')}catch(e){}muted?stop():play();paint()});
  document.addEventListener('visibilitychange',()=>{document.hidden?stop():play()});
  paint()})();
