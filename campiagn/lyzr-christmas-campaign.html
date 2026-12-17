@@ -636,6 +636,13 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
 @keyframes shine9{from{background-position:120% 0}to{background-position:-120% 0}}
 @media(max-width:760px){#nt8.nt8{top:auto!important;bottom:96px!important;left:0!important;right:0!important;text-align:center}}
 @media(prefers-reduced-motion:reduce){#nt8 b{animation:none}}
+
+/* ---- nudges ---- */
+.addw.jg9{animation:jg9 .9s cubic-bezier(.36,.07,.19,.97)}
+@keyframes jg9{10%,90%{transform:translateX(-1px) rotate(-1deg)}20%,80%{transform:translateX(2px) rotate(2deg)}30%,50%,70%{transform:translateX(-4px) rotate(-3deg)}40%,60%{transform:translateX(4px) rotate(3deg)}}
+.switch button.bl9{animation:bl9 .55s ease-in-out 4}
+@keyframes bl9{0%,100%{transform:none;background:transparent;color:var(--sub)}25%{transform:rotate(-4deg) scale(1.06)}50%{background:var(--gold);color:#1A1205;transform:rotate(4deg) scale(1.08)}75%{transform:rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.addw.jg9,.switch button.bl9{animation:none}}
 @media(prefers-reduced-motion:reduce){.lock,.hero h1 .w,.hero .sub,#qi,#qi .opt{opacity:1!important;animation:none!important;filter:none!important;transform:none!important}.hero h1::after{display:none}.rv8{opacity:1;transform:none}}
 @media(max-width:760px){.hero .wrap{padding:120px 20px 64px}.yhead{padding:120px 20px 28px}.rows{row-gap:36px}.end{padding:140px 0 120px}}
 </style>
@@ -662,7 +669,7 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
     </div>
   </div>
 </div>
-<div class="bar8" id="bar8" role="region" aria-label="Your cart"><span class="c8"><span class="ms">shopping_cart</span><b id="bar8n">0</b><span class="t8">in your cart</span></span><button class="btn" type="button" id="bar8b">Send my list to the North Pole<span class="ms">arrow_forward</span></button></div>
+<div class="bar8" id="bar8" role="region" aria-label="Your cart"><span class="c8"><span class="ms">shopping_cart</span><b id="bar8n">0</b><span class="t8">in your cart</span></span><button class="btn" type="button" id="bar8b">Send your list to Santa<span class="ms">arrow_forward</span></button></div>
 <div class="nt8" id="nt8" role="status" aria-live="polite"><span class="ok8"><span class="ms">check</span></span><span class="tx"><b>Added to your cart</b><small id="nt8t"></small></span><button type="button" id="nt8b">View cart</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -672,8 +679,8 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
   <div class="wrap">
     <svg class="lock" viewBox="2.449 0 198.551 34" aria-label="Lyzr"><use href="#lockw"/></svg>
     <span class="orn8 ms f" aria-hidden="true">featured_seasonal_and_gifts</span>
-    <h1 id="hh">Welcome to Santa’s AI agent workshop.</h1>
-    <p class="sub">To make sure gifts reach children on time, Santa built himself AI agents that might be useful to you too.</p>
+    <h1 id="hh">Santa runs the biggest operation on earth. He has AI agents doing the boring bits.</h1>
+    <p class="sub">Tell him about your work, and he’ll show you five of his AI workflows worth stealing.</p>
     <button class="cue8" type="button" id="cue8" aria-label="Scroll down"><span class="ms">keyboard_double_arrow_down</span></button>
 
   </div>
@@ -686,7 +693,7 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
       <div class="opts" id="oi" role="group" aria-labelledby="hi"></div>
     </div>
     <div class="q off" id="qt"><button class="chg8" type="button" id="chg8" hidden><span class="ms">edit</span><span id="chg8t"></span></button>
-      <h2 id="ht"><b>2</b> Whose life do you want to make easier?</h2>
+      <h2 id="ht"><b>2</b> Choose a team</h2>
       <p id="tt">Pick any two.</p>
       <div class="opts" id="ot" role="group" aria-labelledby="ht"></div>
     </div>
@@ -698,8 +705,8 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
   <div class="sky" aria-hidden="true"></div>
   <div class="flyby" aria-hidden="true"><span class="ms f">sledding</span></div>
   <div class="yhead">
-    <h2 id="yh">Santa wrapped <em id="yn">5</em> of these with your name on them.</h2>
-    <p class="lead">Add these AI agents to your cart, Lyzr will build them for your process in 72 hours, free</p>
+    <h2 id="yh">Santa wrapped <em id="yn">5</em> of these with your name on them</h2>
+    <p class="lead">Add these AI Agents to your cart, Lyzr will build them for your process in 72 hrs, at $0.</p>
     <div class="switch" role="group" aria-label="What to show on the trail">
       <button type="button" id="bm" aria-pressed="true">Your AI Agents</button>
       <button type="button" id="ba" aria-pressed="false">Santa’s Entire Stack</button>
@@ -717,9 +724,9 @@ body:has(.scrim.on) .nt8{opacity:0!important;visibility:hidden!important}
   <div class="sky" aria-hidden="true"></div>
   <div class="wrap">
     <span class="star" aria-hidden="true"><span class="ms f">star</span></span>
-    <h2 class="reveal" id="endh">Santa runs the biggest operation on earth. He has AI agents doing the boring bits.</h2>
-    <p class="lead">Tell him about your work, and he’ll show you five of his AI workflows worth stealing. Bonus: Lyzr will build them for you, for free.</p>
-    <button class="btn big" type="button" id="endcta">Send my list to the North Pole</button>
+    <h2 class="reveal" id="endh">Get AI Agents built for your process this Christmas</h2>
+    <p class="lead">In 72 hrs, for $0 on sample data</p>
+    <button class="btn big" type="button" id="endcta">Send your list to Santa</button>
   </div>
 </section>
 </main>
@@ -885,18 +892,17 @@ const draw=()=>{
  if(sent){mbody.innerHTML=`<h2 id="mh">You are on the nice list.</h2><p class="sub">The elves at Lyzr will email you to get started.</p><p class="note">Mockup: this form is not connected yet. Nothing was sent.</p>`;return}
  if(!cart.size){mbody.innerHTML=`<h2 id="mh">Your cart is empty.</h2><p class="sub">Add an AI agent from the trail and the elves get to work.</p>`;return}
  const items=[...cart].map(i=>U[i]),n=items.length;
- mbody.innerHTML=`<h2 id="mh">Santa will build ${n===1?'this one':n===2?'both':'all '+n}, free.</h2>
- <p class="sub">Ready in 72 hours, built on sample data, not yours.</p>
+ mbody.innerHTML=`<h2 id="mh">Get AI Agents for your process</h2>
+ <p class="sub">Built in 72 hrs, for 0$ by Lyzr</p>
  ${prefilled?'<p class="cap">Santa filled your cart with his top picks. Take any back out.</p>':''}
  <div class="order">${items.map(x=>`<div class="oi">${ico(x,'c')}<div class="oit"><b>${x.t} agent</b><span>${x.ag.join(' · ')}</span></div><button class="rm" type="button" data-r="${x.i}" aria-label="Remove ${x.t} agent"><span class="ms">close</span></button></div>`).join('')}</div>
  <form id="cf" novalidate>
- <label><span class="vh">Work email</span><input id="fe" type="email" autocomplete="email" placeholder="Work email" required><span class="err" id="ee"></span></label>
- <label><span class="vh">Job title</span><input id="fd" autocomplete="organization-title" placeholder="Job title" required><span class="err" id="ed"></span></label>
- <button class="btn o" type="submit">Send it to the North Pole</button></form>`;
+ <label><span class="vh">Work Email</span><input id="fe" type="email" autocomplete="email" placeholder="Work Email" required><span class="err" id="ee"></span></label>
+ <button class="btn o" type="submit">Send your List to Santa</button></form>`;
  document.getElementById('cf').addEventListener('submit',submit)};
 const FREE=/@(gmail|yahoo|hotmail|outlook|icloud|aol|proton|live|msn)\./i;
 const submit=e=>{e.preventDefault();
- const f=[['fe','ee',v=>!v?'Santa needs an email.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'That email looks a bit wonky.':FREE.test(v)?'Your work email, please.':''],['fd','ed',v=>v?'':'And your job title.']];
+ const f=[['fe','ee',v=>!v?'Santa needs an email.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'That email looks a bit wonky.':FREE.test(v)?'Your work email, please.':'']];
  let ok=true,first=null;
  f.forEach(([i,er,chk])=>{const el=document.getElementById(i),m=chk(el.value.trim());document.getElementById(er).textContent=m;el.setAttribute('aria-invalid',!!m);if(m){ok=false;first=first||el}});
  if(!ok){first.focus();return}
@@ -1060,6 +1066,15 @@ new ResizeObserver(drawGar).observe(gar);
  nav.insertBefore(sw,nav.querySelector('.cartbtn'));sw.classList.remove('hid8');
  const vis=()=>{const r=year.getBoundingClientRect(),on=!document.body.classList.contains('locked')&&r.top<innerHeight*.55&&r.bottom>innerHeight*.35;nav.classList.toggle('tabs8',on)};
  addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);new MutationObserver(vis).observe(document.body,{attributes:true,attributeFilter:['class']});vis();
+})();
+</script>
+<script>
+/* nudges: each Add to cart jiggles the first time it is passed; reaching use case 5 makes "Santa's Entire Stack" blink */
+(function(){if(!('IntersectionObserver' in window))return;const months=document.getElementById('months'),seen=new WeakSet();let blinked=false;
+ const jig=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;if(!e.isIntersecting||seen.has(b))return;seen.add(b);jig.unobserve(b);setTimeout(()=>{if(b.getAttribute('aria-pressed')==='true')return;b.classList.remove('jg9');void b.offsetWidth;b.classList.add('jg9');setTimeout(()=>b.classList.remove('jg9'),950)},350)}),{rootMargin:'0px 0px -18% 0px',threshold:.9});
+ const five=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||blinked)return;if(document.getElementById('ba').getAttribute('aria-pressed')==='true')return;blinked=true;five.disconnect();const ba=document.getElementById('ba');ba.classList.remove('bl9');void ba.offsetWidth;ba.classList.add('bl9');setTimeout(()=>ba.classList.remove('bl9'),2300)}),{rootMargin:'0px 0px -50% 0px'});
+ const wire=()=>{months.querySelectorAll('.addw').forEach(b=>{if(!seen.has(b))jig.observe(b)});const all=document.getElementById('ba').getAttribute('aria-pressed')==='true';if(!blinked&&!all){const g=months.querySelectorAll('.gift')[4];if(g)five.observe(g)}};
+ new MutationObserver(()=>setTimeout(wire,60)).observe(months,{childList:true,subtree:false});setTimeout(wire,200);
 })();
 </script>
 <script>(function(){const ok=()=>document.documentElement.classList.add('icons');if(document.fonts&&document.fonts.load){document.fonts.load('24px "Material Symbols Outlined"','redeem').then(f=>{f&&f.length?ok():setTimeout(ok,2500)}).catch(()=>setTimeout(ok,2500));setTimeout(ok,4000)}else ok()})();</script>
