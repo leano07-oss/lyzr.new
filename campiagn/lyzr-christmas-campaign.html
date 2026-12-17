@@ -830,10 +830,7 @@ const pickFor=fn=>{
  for(const o of pool){if(out.length>=5)break;if(!out.includes(o))out.push(o)}
  return out};
 let mine=[];
-const pick=()=>{const best=new Map();
- for(const fn of FUN.map(f=>f[0]).filter(k=>teams.has(k)))
-  pickFor(fn).forEach((o,k)=>{const v=o.s*10-k;best.set(o.x,Math.max(best.get(o.x)??-99,v))});
- return [...best.keys()].sort((a,c)=>best.get(c)-best.get(a)||a.i-c.i).slice(0,5).sort((a,c)=>a.i-c.i)};
+const pick=()=>{const team=U.filter(x=>x.f.some(k=>teams.has(k)));const both=team.filter(fits);return (both.length?both:team).slice().sort((a,c)=>a.i-c.i)};
 
 /* the trail: cards left and right, timeline in the middle, no month headings */
 const months=document.getElementById('months'),yn=document.getElementById('yn');
@@ -890,7 +887,7 @@ const scrim=document.getElementById('scrim'),mbody=document.getElementById('mbod
 let last=null,sent=false,prefilled=false;
 const draw=()=>{
  if(sent){mbody.innerHTML=`<h2 id="mh">You are on the nice list.</h2><p class="sub">The elves at Lyzr will email you to get started.</p><p class="note">Mockup: this form is not connected yet. Nothing was sent.</p>`;return}
- if(!cart.size){mbody.innerHTML=`<h2 id="mh">Your cart is empty.</h2><p class="sub">Add an AI agent from the trail and the elves get to work.</p>`;return}
+ if(!cart.size){mbody.innerHTML=`<h2 id="mh">Please add something to the cart.</h2><p class="sub">Add an AI agent from the trail and the elves get to work.</p>`;return}
  const items=[...cart].map(i=>U[i]),n=items.length;
  mbody.innerHTML=`<h2 id="mh">Get AI Agents for your process</h2>
  <p class="sub">Built in 72 hrs, for 0$ by Lyzr</p>
@@ -909,7 +906,7 @@ const submit=e=>{e.preventDefault();
  sent=true;draw()};
 const open=()=>{last=document.activeElement;draw();scrim.classList.add('on');document.body.style.overflow='hidden';document.getElementById('mx').focus()};
 const close=()=>{prefilled=false;scrim.classList.remove('on');document.body.style.overflow='';if(last)last.focus()};
-const openBuild=()=>{prefilled=false;if(!cart.size&&mine.length){mine.slice(0,3).forEach(x=>cart.add(x.i));prefilled=true;sync()}open()};
+const openBuild=()=>{prefilled=false;open()};
 cb.addEventListener('click',open);
 document.getElementById('wish').addEventListener('click',openBuild);
 document.getElementById('endcta').addEventListener('click',openBuild);
@@ -1073,7 +1070,7 @@ new ResizeObserver(drawGar).observe(gar);
 (function(){if(!('IntersectionObserver' in window))return;const months=document.getElementById('months'),seen=new WeakSet();let blinked=false;
  const jig=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;if(!e.isIntersecting||seen.has(b))return;seen.add(b);jig.unobserve(b);setTimeout(()=>{if(b.getAttribute('aria-pressed')==='true')return;b.classList.remove('jg9');void b.offsetWidth;b.classList.add('jg9');setTimeout(()=>b.classList.remove('jg9'),950)},350)}),{rootMargin:'0px 0px -18% 0px',threshold:.9});
  const five=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||blinked)return;if(document.getElementById('ba').getAttribute('aria-pressed')==='true')return;blinked=true;five.disconnect();const ba=document.getElementById('ba');ba.classList.remove('bl9');void ba.offsetWidth;ba.classList.add('bl9');setTimeout(()=>ba.classList.remove('bl9'),2300)}),{rootMargin:'0px 0px -50% 0px'});
- const wire=()=>{months.querySelectorAll('.addw').forEach(b=>{if(!seen.has(b))jig.observe(b)});const all=document.getElementById('ba').getAttribute('aria-pressed')==='true';if(!blinked&&!all){const g=months.querySelectorAll('.gift')[4];if(g)five.observe(g)}};
+ const wire=()=>{months.querySelectorAll('.addw').forEach(b=>{if(!seen.has(b))jig.observe(b)});const all=document.getElementById('ba').getAttribute('aria-pressed')==='true';if(!blinked&&!all){const gl=months.querySelectorAll('.gift'),g=gl[Math.min(4,gl.length-1)];if(g)five.observe(g)}};
  new MutationObserver(()=>setTimeout(wire,60)).observe(months,{childList:true,subtree:false});setTimeout(wire,200);
 })();
 </script>
