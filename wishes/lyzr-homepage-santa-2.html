@@ -8778,16 +8778,16 @@
 
     /* ---------- Holiday: snowfall, Santa's sleigh across the hero, cap settles on the R ---------- */
     .xm-snow { position: fixed; inset: 0; z-index: 9000; width: 100vw; height: 100vh; pointer-events: none; }
-    .xm-sleigh { position: absolute; z-index: 60; left: 0; top: 0; width: 300px; height: 105px; pointer-events: none; will-change: transform, opacity; }
+    .xm-sleigh { position: fixed; z-index: 60; left: 0; top: 0; width: 300px; height: 105px; pointer-events: none; will-change: transform, opacity; }
     .xm-sleigh svg, .xm-cap svg { display: block; width: 100%; height: 100%; overflow: visible; }
-    .xm-cap { position: absolute; z-index: 61; left: 0; top: 0; width: 36px; height: 36px; pointer-events: none; will-change: transform; }
+    .xm-cap { position: fixed; z-index: 61; left: 0; top: 0; width: 36px; height: 36px; pointer-events: none; will-change: transform; }
     .xm-gift { position: fixed; z-index: 8999; pointer-events: none; width: 76px; height: 76px; left: 0; top: 0; }
     .xm-gift img { display: block; width: 100%; height: 100%; }
     @media (max-width: 600px) { .xm-gift { width: 54px; height: 54px; } }
-    .xm-spark { position: absolute; z-index: 59; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fff6dc 0 24%, rgba(232,158,40,.95) 42%, rgba(232,158,40,0) 72%); }
+    .xm-spark { position: fixed; z-index: 59; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fff6dc 0 24%, rgba(232,158,40,.95) 42%, rgba(232,158,40,0) 72%); }
     .xm-spark--x::before, .xm-spark--x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 340%; height: 1px; background: linear-gradient(90deg, transparent, rgba(236,170,60,.9), transparent); transform: translate(-50%,-50%); }
     .xm-spark--x::after { transform: translate(-50%,-50%) rotate(90deg); }
-    .xm-dust { position: absolute; z-index: 59; border-radius: 50%; pointer-events: none;
+    .xm-dust { position: fixed; z-index: 59; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle at 35% 35%, #fff 0 35%, #B8CCE2 100%); }
     .nx-logo { position: relative; overflow: visible !important; }
     .nx-logo .xm-cap--seat { position: absolute; z-index: 2; pointer-events: auto; cursor: pointer; perspective: 220px; }
@@ -14405,9 +14405,9 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
         var sl = document.createElement('div'); sl.className = 'xm-sleigh'; sl.innerHTML = SCENE; document.body.appendChild(sl);
         var is3d = window.LyzrSleigh3D && LyzrSleigh3D.ok && LyzrSleigh3D.mount(sl); if (!is3d) sl.innerHTML = SCENE;
         var W = sl.offsetWidth, H = sl.offsetHeight, hr = hero.getBoundingClientRect(), sy = scrollY;
-        var baseY = hr.bottom + sy - H - 14, x0 = -W - 20, x1 = innerWidth + 20;
+        var baseY = Math.min(hr.bottom, innerHeight) - H - 14, x0 = -W - 20, x1 = innerWidth + 20;
         /* semicircular arc, sampled by distance so the speed stays even from edge to edge */
-        var top = hr.top + sy + (innerWidth < 600 ? 70 : 96), A = Math.max(50, Math.min(hr.height * .42, 300, baseY - top));
+        var top = innerWidth < 600 ? 70 : 96, A = Math.max(50, Math.min(innerHeight * .42, 300, baseY - top));
         var cx = (x0 + x1) / 2, rx = (x1 - x0) / 2, N = 160, pts = [], len = 0;
         for (var i = 0; i <= N; i++) { var th = Math.PI * (1 - i / N), x = cx + rx * Math.cos(th), y = baseY - A * Math.sin(th);
           var tilt = Math.max(-9, Math.min(9, Math.atan2(-A * Math.cos(th), rx * Math.sin(th) + 1e-3) * 180 / Math.PI * .35));
@@ -14437,12 +14437,12 @@ var f=document.getElementById('ft-form'),i=document.getElementById('ft-email');
           d.animate(kf2, { duration: T * 1000, easing: 'linear', fill: 'forwards' }).onfinish = function () { d.remove(); }; }
         function now() { return Math.min(1, (a.currentTime || 0) / dur); }
         GF.forEach(function (g, k) { var p = .14 + k * .085;
-          if (is3d && sl.throwIt) setTimeout(function () { sl.throwIt({ col: g[1], rib: g[2] }, function (ex, ey) { var q = at(now()); launch(k, q.x + ex, q.y - scrollY + ey, now()); }); }, Math.max(0, dur * p - THR_MS));
-          else setTimeout(function () { var q = at(p); launch(k, q.x + W * .5, q.y - scrollY + H * .1, p); }, dur * p); });
+          if (is3d && sl.throwIt) setTimeout(function () { sl.throwIt({ col: g[1], rib: g[2] }, function (ex, ey) { var q = at(now()); launch(k, q.x + ex, q.y + ey, now()); }); }, Math.max(0, dur * p - THR_MS));
+          else setTimeout(function () { var q = at(p); launch(k, q.x + W * .5, q.y + H * .1, p); }, dur * p); });
         function capFly(hx, hy) {
           dust(hx, hy, 6);
           var b = capBox(), c = document.createElement('div'); c.className = 'xm-cap'; c.innerHTML = snap ? '<img src="' + snap + '" alt="" style="display:block;width:100%;height:100%">' : CAP; c.style.width = c.style.height = b.w + 'px'; document.body.appendChild(c);
-          var sx0 = hx - b.w / 2, sy0 = hy - b.w * .5, tx = b.x, ty = b.y + scrollY, mx = (sx0 + tx) / 2, my = Math.min(sy0, ty) - 140;
+          var sx0 = hx - b.w / 2, sy0 = hy - b.w * .5, tx = b.x, ty = b.y, mx = (sx0 + tx) / 2, my = Math.min(sy0, ty) - 140;
           var f = c.animate([
             { transform: 'translate(' + sx0 + 'px,' + sy0 + 'px) scale(.45) rotate(0deg)', opacity: 1 },
             { transform: 'translate(' + sx0 + 'px,' + (sy0 - 10) + 'px) scale(.75) rotate(-40deg)', opacity: 1, offset: .18 },
