@@ -513,7 +513,7 @@ html[data-theme=light] .tip .lb{color:#FF8A61!important}html[data-theme=light] .
 @media(min-width:2400px){.dhd h3{font-size:64px}.dinfo .ds{font-size:20px}.dinfo .mmeta{font-size:18px}.ava{width:68px;height:68px}}
 @media(prefers-reduced-motion:reduce){.dsh,.drw::before{transition:none}}
 </style>
-<button class="thm thf" id="thm" type="button" aria-label="Switch to light theme"><span class="ms" id="thmI">light_mode</span></button>
+<div class="thtab" id="thtab"><button class="thm" id="thm" type="button" aria-label="Switch to light theme"><span class="ms thchev" aria-hidden="true">chevron_left</span><span class="ms" id="thmI" aria-hidden="true">light_mode</span><span class="thl" id="thmL">Light mode</span></button></div>
 <div class="drw" id="mdl" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="mT">
   <div class="dsh" id="dsh">
     <div class="dgrab" id="dgrab" aria-hidden="true"><span></span></div>
@@ -812,6 +812,38 @@ html[data-theme=light] .dtrack figure.pos::before{background:radial-gradient(60%
 .dtrack figure.pos{display:block;padding:0}
 .dtrack figure.pos img{position:absolute;z-index:1;top:20px;bottom:20px;left:50%;transform:translateX(-50%);height:calc(100% - 40px);max-height:none;width:auto;max-width:calc(100% - 40px);object-fit:contain}
 @media(max-width:760px){.dtrack figure.pos img{top:14px;bottom:14px;height:calc(100% - 28px)}}
+/* ===== theme switch: orange edge tab on the right ===== */
+.thtab{position:fixed;right:0;top:50%;z-index:90;transform:translate(calc(100% - 56px),-50%);transition:transform .45s var(--ease)}
+.thtab:hover,.thtab:focus-within{transform:translate(0,-50%)}
+.thtab.tuck{transform:translate(calc(100% - 56px),-50%)!important}
+.thtab .thm{width:auto!important;height:52px!important;display:flex;align-items:center;gap:10px;padding:0 20px 0 10px;border:0;border-radius:26px 0 0 26px!important;background:#000000!important;color:#fff!important;cursor:pointer;font:400 15px var(--sans);white-space:nowrap;transform:none!important}
+.thtab .thm:hover{background:#1F2022!important}
+.thtab .thm:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.thtab .ms{font-size:20px!important;width:1em}
+.thtab .thchev{font-size:18px!important;opacity:.85;transition:transform .45s var(--ease)}
+.thtab:hover .thchev,.thtab:focus-within .thchev{transform:rotate(180deg)}
+.thtab .thl{padding-left:2px}
+body.drw-open .thtab{opacity:0;pointer-events:none}
+@media(hover:none){.thtab{transform:translate(calc(100% - 56px),-50%)}}
+@media(min-width:2400px){.thtab .thm{height:64px!important;font-size:18px;padding:0 26px 0 14px}.thtab{transform:translate(calc(100% - 68px),-50%)}.thtab .ms{font-size:24px!important}}
+/* ===== popup: one or two images use the same card size as three, centred on the wave background ===== */
+.dtrack.n1,.dtrack.n2{grid-auto-columns:calc((100% - 32px)/3)!important;justify-content:center;padding:20px 0;border-radius:var(--r);background:#0E1B2E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='32' viewBox='0 0 96 32'%3E%3Cpath d='M0 16c12 0 12-10 24-10s12 10 24 10 12-10 24-10 12 10 24 10' fill='none' stroke='%23F4F3EF' stroke-opacity='.09' stroke-width='1.2'/%3E%3C/svg%3E") center/96px 32px repeat}
+html[data-theme=light] .dtrack.n1,html[data-theme=light] .dtrack.n2{background:#F1F0EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='32' viewBox='0 0 96 32'%3E%3Cpath d='M0 16c12 0 12-10 24-10s12 10 24 10 12-10 24-10 12 10 24 10' fill='none' stroke='%231F2022' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E") center/96px 32px repeat}
+.dtrack.n1 figure,.dtrack.n2 figure{aspect-ratio:4/3!important;height:auto!important}
+.dtrack figure.pos{background:var(--ph)!important;display:block}
+.dtrack figure.pos::before{display:none!important}
+.dtrack figure.pos img{position:absolute!important;inset:0!important;transform:none!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;border-radius:0}
+@media(max-width:760px){.dtrack.n1,.dtrack.n2{grid-auto-columns:86%!important;justify-content:start;padding:14px 0}.dtrack.n1{grid-auto-columns:100%!important}}
+/* ===== popup: header + close stay fixed while the drawer scrolls ===== */
+.dhd{position:sticky;top:0;z-index:4;background:var(--box);padding:10px 0 16px;margin-bottom:12px!important}
+.dwrap{padding-top:0!important}
+/* no divider lines: nav bottom border and logo-strip top border removed */
+.nav,.nav.on,html[data-theme=light] .nav.on{border-bottom:0!important}
+.proof,.hero .proof,html[data-theme=light] .hero .proof{border-top:0!important}
+/* subtler nav backdrop at the top of the page */
+.nav:not(.on),html[data-theme=light] .nav:not(.on){background:linear-gradient(180deg,rgba(10,21,36,.26) 0%,rgba(10,21,36,.1) 60%,rgba(10,21,36,0) 100%)!important}
+/* milder nav fade at the top of the page */
+.nav:not(.on),html[data-theme=light] .nav:not(.on){background:linear-gradient(180deg,rgba(10,21,36,.3) 0%,rgba(10,21,36,.12) 60%,rgba(10,21,36,0) 100%)!important}
 </style>
 <script>
 {
@@ -967,7 +999,7 @@ const trk=$('mC'),cP=$('cP'),cN=$('cN');
 const step=()=>{const f=trk.querySelector('figure');return f?f.offsetWidth+16:trk.clientWidth};
 const curIdx=()=>Math.round(trk.scrollLeft/step());
 const updArr=()=>{const n=trk.children.length;const over=trk.scrollWidth>trk.clientWidth+4;cP.disabled=!over||trk.scrollLeft<4;cN.disabled=!over||trk.scrollLeft+trk.clientWidth>=trk.scrollWidth-4;
- txt('mCn',n>1?pad(Math.min(n,curIdx()+1))+' / '+pad(n):'')};
+ txt('mCn',over?pad(Math.min(n,curIdx()+1))+' / '+pad(n):'')};
 cP.onclick=()=>trk.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
 cN.onclick=()=>trk.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
 trk.addEventListener('scroll',()=>requestAnimationFrame(updArr),{passive:true});addEventListener('resize',updArr);
@@ -1039,8 +1071,8 @@ $('peers').innerHTML=[0,1].map(r=>peers.map(([f,n])=>`<img src="${A+f}.svg" alt=
 /* ===== theme switch ===== */
 {const btn=$('thm'),ic=$('thmI');
  const cur=()=>root.getAttribute('data-theme')==='light'?'light':'dark';
- const paint=()=>{const l=cur()==='light';ic.textContent=l?'dark_mode':'light_mode';btn.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');document.querySelector('meta[name=color-scheme]').content=l?'light':'dark'};
- btn.addEventListener('click',()=>{root.classList.add('theming');btn.classList.toggle('spin');
+ const paint=()=>{const l=cur()==='light';ic.textContent=l?'dark_mode':'light_mode';$('thmL').textContent=l?'Dark mode':'Light mode';btn.setAttribute('aria-label',l?'Switch to dark theme':'Switch to light theme');document.querySelector('meta[name=color-scheme]').content=l?'light':'dark'};
+ btn.addEventListener('click',ev=>{const tab=$('thtab');if(ev.detail>0){tab.classList.add('tuck');setTimeout(()=>{btn.blur();tab.classList.remove('tuck')},900)}root.classList.add('theming');btn.classList.toggle('spin');
   const n=cur()==='light'?'dark':'light';if(n==='light')root.setAttribute('data-theme','light');else root.setAttribute('data-theme','dark');
   try{localStorage.setItem('lyzr-theme',n)}catch(e){}paint();setTimeout(()=>root.classList.remove('theming'),600)});
  paint()}
