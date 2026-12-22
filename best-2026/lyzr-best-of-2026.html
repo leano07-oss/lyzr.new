@@ -353,7 +353,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.b-rv').forEach(function(el){io.observe(el)});
 /* yacht films: one player per clip, kept ready, restarted whenever you return to its section.
    Use a Mixkit id, or paste the full URL of your own hosted .mp4 in its place. */
-var CLIPS={top:27539,blogs:47193,playbooks:4301,reports:4280,webinars:27539,videos:47193,holidays:4280,end:27539};
+var CLIPS={top:4680,blogs:47193,playbooks:4301,reports:4280,webinars:27539,videos:47193,holidays:4280,end:27539};
 var bg=document.querySelector('.b-bg');
 if(bg&&!reduce&&!(navigator.connection&&(navigator.connection.saveData||/(^|-)2g/.test(navigator.connection.effectiveType||'')))){[].forEach.call(bg.querySelectorAll('video'),function(v){v.remove()});
 var cn=navigator.connection||{},slow=cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||'');var S=innerWidth<700?['360']:['720','360'],veil=bg.querySelector('.b-veil'),pool={},cur=null,secs=[];
